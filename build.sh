@@ -12,5 +12,6 @@ for t in "${dirs[@]}"; do
   echo "built $t"
 done
 cp docs/chooser.html public/index.html
+cp docs/404.html public/404.html
 printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
 echo kilpen.dev > public/CNAME

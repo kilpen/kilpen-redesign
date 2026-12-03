@@ -1,0 +1,12 @@
+# Lettered callouts for figures. Key = image path as written in front matter.
+# x/y are percentages of the frame as shown by the "spread" partial (3:2 window on the square photo,
+# object-position 50% 66%, i.e. the window starts 22% down the original).
+"/images/ct-mountain-us.png":
+  alt: "Christopher F. and Elmer standing with Koa the Rottweiler beside the KilPen Cybertruck, which is wrapped in a red, grey and white circuit-trace design, on a roadside below the Ko’olau mountains"
+  caption: "The family business, roadside on the windward side of O’ahu."
+  pins:
+    - { x: 44.5, y: 37, label: "Christopher F.", note: "principal consultant" }
+    - { x: 74.5, y: 43, label: "Elmer", note: "technology project manager" }
+    - { x: 78, y: 86, label: "Koa", note: "office Rottweiler" }
+    - { x: 27, y: 54, label: "The truck", note: "wrapped in circuit traces" }
+    - { x: 17, y: 9, label: "Ko’olau range", note: "windward O’ahu" }
