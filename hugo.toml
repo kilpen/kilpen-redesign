@@ -1,0 +1,80 @@
+# KilPen redesign review site (kilpen.dev). Three design directions = three Hugo themes in themes/{a,b,c};
+# build.sh builds each into public/<x>/. Content/images are copied from kilpen-2026-website and shared.
+
+baseURL = "https://kilpen.dev/"
+relativeURLs = true   # each direction is served from a subpath (/a/, /b/, /c/)
+title = "KilPen Technical Services - IT with Aloha"
+timeZone = "Pacific/Honolulu"
+summaryLength = 10
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+hasCJKLanguage = false
+disableLanguages = []
+
+[services]
+[services.googleAnalytics]
+ID = ''
+[services.disqus]
+shortname = ''
+
+[permalinks.page]
+"pages" = "/:slugorcontentbasename/"
+
+[pagination]
+disableAliases = false
+pagerSize = 9
+path = 'page'
+
+[outputs]
+home = ["HTML", "RSS"]
+
+[imaging]
+quality = 80
+resampleFilter = "Lanczos"
+
+[caches]
+[caches.images]
+dir = ":resourceDir/_gen"
+maxAge = "720h"
+[caches.assets]
+dir = ":resourceDir/_gen"
+maxAge = "720h"
+
+# Most site images live in assets/images (a Hugoplate convention); mount them
+# into static so /images/... URLs keep working without the old image pipeline.
+[module]
+[[module.mounts]]
+source = "assets"
+target = "assets"
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "assets/images"
+target = "static/images"
+[[module.mounts]]
+source = "data"
+target = "data"
+[[module.mounts]]
+source = "i18n"
+target = "i18n"
+[[module.mounts]]
+source = "archetypes"
+target = "archetypes"
+[[module.mounts]]
+source = "layouts"
+target = "layouts"
+
+[markup]
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.highlight]
+style = 'monokai'
+lineNumbersInTable = false
+noClasses = true
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 5
+ordered = true

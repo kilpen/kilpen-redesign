@@ -1,0 +1,6 @@
+[hugoVersion]
+extended = false
+min = "0.146.0"
+
+# All gethugothemes/hugoplate module imports were removed in the 2026 redesign.
+# The site is now fully self-contained under /layouts and /assets.
