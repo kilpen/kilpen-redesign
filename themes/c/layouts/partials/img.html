@@ -1,0 +1,40 @@
+{{- /* Responsive image from assets/. dict: src, alt, widths (slice), sizes, ratio (h/w float, optional crop),
+       anchor, pre (a Crop spec applied first), class, lazy (bool, default true), priority (bool). Falls back to a plain <img>. */ -}}
+{{- $src := strings.TrimPrefix "/" (.src | string) -}}
+{{- $res := resources.Get $src -}}
+{{- $alt := .alt | default "" -}}
+{{- $lazy := .lazy | default true -}}
+{{- if .priority }}{{ $lazy = false }}{{ end -}}
+{{- $ok := false -}}
+{{- with $res }}{{ if in (slice "jpeg" "png" "webp") .MediaType.SubType }}{{ $ok = true }}{{ end }}{{ end -}}
+{{- if $ok -}}
+  {{- with .pre }}{{ $res = $res.Crop . }}{{ end -}}
+  {{- $ratio := .ratio | default 0.0 | float -}}
+  {{- $anchor := .anchor | default "Center" -}}
+  {{- $maxW := $res.Width -}}
+  {{- if gt $ratio 0.0 -}}
+    {{- $byH := int (math.Floor (div (float $res.Height) $ratio)) -}}
+    {{- if lt $byH $maxW }}{{ $maxW = $byH }}{{ end -}}
+  {{- end -}}
+  {{- $want := .widths | default (slice 480 800 1200 1600) -}}
+  {{- $ws := slice -}}
+  {{- range $want }}{{ if lt . $maxW }}{{ $ws = $ws | append . }}{{ end }}{{ end -}}
+  {{- $top := index $want (sub (len $want) 1) -}}
+  {{- if gt $maxW $top }}{{ $ws = $ws | append $top }}{{ else }}{{ $ws = $ws | append $maxW }}{{ end -}}
+  {{- $set := slice -}}
+  {{- $last := false -}}
+  {{- range $ws -}}
+    {{- $img := false -}}
+    {{- if gt $ratio 0.0 -}}
+      {{- $h := int (math.Round (mul (float .) $ratio)) -}}
+      {{- $img = $res.Fill (printf "%dx%d %s webp q76" . $h $anchor) -}}
+    {{- else -}}
+      {{- $img = $res.Resize (printf "%dx webp q76" .) -}}
+    {{- end -}}
+    {{- $set = $set | append (printf "%s %dw" (partial "u.html" $img.RelPermalink) $img.Width) -}}
+    {{- $last = $img -}}
+  {{- end -}}
+<img src="{{ partial "u.html" $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ $alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if $lazy }} loading="lazy" decoding="async"{{ else }} fetchpriority="high"{{ end }}>
+{{- else -}}
+<img src="{{ partial "u.html" .src }}" alt="{{ $alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if $lazy }} loading="lazy" decoding="async"{{ end }}>
+{{- end -}}

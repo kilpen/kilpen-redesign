@@ -1,0 +1,36 @@
+{{ define "main" }}
+  {{ partial "page-head.html" (dict "page" . "kind" "split") }}
+  <section class="section">
+    <div class="wrap">
+      {{- $pages := .Paginator.Pages }}
+      {{- $rest := $pages }}
+      {{- if and (eq .Paginator.PageNumber 1) (gt (len $pages) 0) }}
+        {{- $rest = after 1 $pages }}
+        {{- with index $pages 0 }}
+        <article class="feature">
+          {{- with .Params.image }}
+          <a class="feature__photo" href="{{ partial "u.html" $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+            {{ partial "img.html" (dict "src" . "ratio" 0.56 "anchor" "Smart" "widths" (slice 480 800 1200) "sizes" "(min-width: 62rem) 58vw, 88vw" "alt" "" "priority" true) }}
+          </a>
+          {{- end }}
+          <div class="feature__body">
+            <p class="stamp">
+              {{- with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2, 2006" }}</time>{{ end }}
+              {{- range first 1 (.GetTerms "categories") }}<a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a>{{ end }}
+            </p>
+            <h2><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></h2>
+            <p>{{ .Params.description | default .Summary | plainify }}</p>
+            <a class="more" href="{{ partial "u.html" .RelPermalink }}" aria-hidden="true" tabindex="-1">Read the post</a>
+          </div>
+        </article>
+        {{- end }}
+      {{- end }}
+      <div class="entries">
+        {{- range $rest }}
+          {{ partial "entry.html" . }}
+        {{- end }}
+      </div>
+      {{ partial "pagination.html" . }}
+    </div>
+  </section>
+{{ end }}

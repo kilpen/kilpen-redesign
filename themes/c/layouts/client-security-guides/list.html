@@ -1,0 +1,20 @@
+{{ define "main" }}
+  {{ partial "page-head.html" (dict "page" . "kind" "split") }}
+  <section class="section">
+    <div class="wrap">
+      <div class="guides">
+        {{- range .Paginator.Pages }}
+        <article class="guide">
+          <h2><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></h2>
+          <p>{{ .Params.description | default .Summary | plainify }}</p>
+          <p class="stamp">
+            {{- with .Date }}{{ if not .IsZero }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "Jan 2006" }}</time>{{ end }}{{ end }}
+            <span>{{ .ReadingTime }} min</span>
+          </p>
+        </article>
+        {{- end }}
+      </div>
+      {{ partial "pagination.html" . }}
+    </div>
+  </section>
+{{ end }}

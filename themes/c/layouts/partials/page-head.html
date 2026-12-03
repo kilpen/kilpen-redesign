@@ -1,0 +1,28 @@
+{{- /* Context: a page, or dict "page" . "parent" (dict "name" "url") "kind" ("split" for index pages, "article") */ -}}
+{{- $p := . -}}{{- $parent := false -}}{{- $kind := "" -}}
+{{- if reflect.IsMap . }}{{ $p = .page }}{{ $parent = .parent }}{{ $kind = .kind | default "" }}{{ end -}}
+<header class="page-head{{ with $kind }} page-head--{{ . }}{{ end }}">
+  <div class="wrap">
+    <p class="crumb">
+      <a href="{{ partial "u.html" "/" }}">Home</a>
+      {{- with $parent }}<span aria-hidden="true">/</span><a href="{{ partial "u.html" .url }}">{{ .name }}</a>{{ end }}
+    </p>
+    {{- if eq $kind "article" }}
+    <h1>{{ $p.Title }}</h1>
+    <p class="facts">
+      {{- with $p.Params.author }}By {{ . }}{{ end }}
+      {{- with $p.Date }}{{ if not .IsZero }}{{ if $p.Params.author }}, {{ end }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2, 2006" }}</time>{{ end }}{{ end }}. {{ $p.ReadingTime }} minute read.
+      {{- with ($p.GetTerms "categories") }} Filed under {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ partial "u.html" $c.RelPermalink }}">{{ $c.Title }}</a>{{ end }}.{{ end }}
+    </p>
+    {{- else if eq $kind "split" }}
+    <div class="page-head__row">
+      <h1>{{ $p.Title }}</h1>
+      {{- with $p.Params.description }}<p class="lede">{{ . }}</p>{{ end }}
+    </div>
+    <span class="kapa kapa--small" aria-hidden="true"></span>
+    {{- else }}
+    <h1>{{ $p.Title }}</h1>
+    {{- with $p.Params.description }}<p class="lede">{{ . }}</p>{{ end }}
+    {{- end }}
+  </div>
+</header>

@@ -1,0 +1,8 @@
+{{- /* dict: page, class, size. The grey placeholder avatar is replaced by the person's initial. */ -}}
+{{- $p := .page -}}
+{{- $img := $p.Params.image | default "" -}}
+{{- if or (not $img) (strings.Contains $img "avatar") -}}
+<span class="initial {{ .class }}" aria-hidden="true">{{ substr $p.Title 0 1 }}</span>
+{{- else -}}
+{{ partial "img.html" (dict "src" $img "alt" (printf "Portrait of %s" $p.Title) "widths" (slice 184 330) "sizes" (.sizes | default "184px")) }}
+{{- end -}}

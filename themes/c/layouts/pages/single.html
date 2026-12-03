@@ -1,0 +1,49 @@
+{{ define "main" }}
+  {{- /* A service page is one the home page's features link to: it gets that service's photo as a window. */ -}}
+  {{- $feature := false }}
+  {{- $slug := .File.ContentBaseName }}
+  {{- with site.Home.Params.features }}
+    {{- range . }}{{ if eq (strings.Trim (.button.link | default "") "/") $slug }}{{ $feature = . }}{{ end }}{{ end }}
+  {{- end }}
+  {{- if $feature }}
+  {{- $title := .Title }}
+  <header class="svc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="{{ partial "u.html" "/" }}">Home</a><span aria-hidden="true">/</span>Services</p>
+      <h1>{{ .Title }}</h1>
+    </div>
+    <div class="window">
+      <figure class="photo">
+        {{ partial "img.html" (dict "src" $feature.image "widths" (slice 480 800 1200 1600) "sizes" "(min-width: 62rem) 84vw, 92vw" "alt" (partial "photo-alt.html" (dict "src" $feature.image "fallback" .Title)) "priority" true) }}
+      </figure>
+      <p class="cloth window__cloth">{{ $feature.content | markdownify }}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap article-grid">
+      <aside class="side" aria-label="Services">
+        <h2>Services</h2>
+        <ul>
+          {{- range site.Home.Params.features }}
+          {{- $s := strings.Trim (.button.link | default "") "/" }}
+          <li><a href="{{ partial "u.html" .button.link }}"{{ if eq $s $slug }} aria-current="page"{{ end }}>{{ partial "service-title.html" . }}</a></li>
+          {{- end }}
+        </ul>
+        <p><a class="more" href="{{ partial "u.html" "booking/" }}">Book a time to talk</a></p>
+      </aside>
+      <div class="prose">
+        {{ .Content }}
+      </div>
+    </div>
+  </section>
+  {{- else }}
+  {{ partial "page-head.html" . }}
+  <section class="section">
+    <div class="wrap">
+      <div class="prose prose--wide">
+        {{ .Content }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+{{ end }}

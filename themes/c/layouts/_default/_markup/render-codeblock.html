@@ -1,0 +1,4 @@
+{{- /* Class-based Chroma output, so the colours come from main.css (light and dark) instead of the inline Monokai in the site config. */ -}}
+{{- $lang := .Type | default "text" -}}
+{{- $r := transform.HighlightCodeBlock . (dict "noClasses" false "style" "") -}}
+<div class="code" role="region" tabindex="0" aria-label="{{ if .Type }}{{ .Type }} code{{ else }}Code{{ end }} sample">{{ $r.Wrapped }}</div>

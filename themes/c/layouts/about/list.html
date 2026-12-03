@@ -1,0 +1,23 @@
+{{ define "main" }}
+  <div class="wrap about">
+    <header class="about__head">
+      <p class="crumb"><a href="{{ partial "u.html" "/" }}">Home</a></p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.description }}<p class="lede">{{ . }}</p>{{ end }}
+    </header>
+    {{- with .Params.image }}
+    <figure class="photo about__photo">
+      {{ partial "img.html" (dict "src" . "widths" (slice 480 760 1024) "sizes" "(min-width: 62rem) 50vw, 88vw" "alt" (partial "photo-alt.html" (dict "src" . "fallback" "The KilPen team")) "priority" true) }}
+      <figcaption class="caption">Christopher F., Elmer and Koa, under the Koʻolau.</figcaption>
+    </figure>
+    {{- end }}
+    <div class="about__story">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      <div class="pointers">
+        {{ partial "about-pointers.html" . }}
+      </div>
+    </div>
+  </div>
+{{ end }}

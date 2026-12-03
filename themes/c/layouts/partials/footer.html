@@ -1,0 +1,40 @@
+<footer class="site-footer">
+  <div class="footer__band"><span class="kapa kapa--small" aria-hidden="true"></span></div>
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="{{ partial "u.html" (site.Params.logo_darkmode | default "images/logo-darkmode.png") }}" alt="KilPen Technical Services" width="300" height="89" loading="lazy">
+        <p>Hawaii-based, veteran-founded IT services and consulting for nonprofits and mission-driven organizations. Serving with aloha since 2016.</p>
+      </div>
+      <div class="footer__col footer__col--a">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="{{ partial "u.html" "it-ops/" }}">IT Operations</a></li>
+          <li><a href="{{ partial "u.html" "technology-consulting/" }}">Technology Consulting</a></li>
+          <li><a href="{{ partial "u.html" "bespoke-services/" }}">Bespoke Services</a></li>
+          <li><a href="{{ partial "u.html" "about/" }}">About</a></li>
+          <li><a href="{{ partial "u.html" "authors/" }}">The people</a></li>
+          <li><a href="{{ partial "u.html" "blog/" }}">Blog</a></li>
+          <li><a href="{{ partial "u.html" "client-security-guides/" }}">Security guides</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="{{ partial "u.html" "contact/" }}">Contact us</a></li>
+          <li><a href="{{ partial "u.html" "booking/" }}">Book an appointment</a></li>
+          {{- range site.Menus.footer }}
+            <li><a href="{{ partial "u.html" .URL }}"{{ if hasPrefix .URL "http" }} rel="noopener"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+          {{- range site.Data.social.main }}
+            <li><a href="{{ .link }}" rel="noopener nofollow">{{ index (dict "github" "GitHub" "linkedin" "LinkedIn") .name | default (.name | title) }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <p>© {{ now.Year }} KilPen Technical Services</p>
+      <p class="footer__aloha">Information Technology with Aloha</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,7 @@
+{{- /* Markdown images: site images go through the responsive pipeline, anything else is passed through. */ -}}
+{{- $dest := .Destination -}}
+{{- if or (hasPrefix $dest "http") (hasPrefix $dest "data:") -}}
+<img src="{{ $dest | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- else -}}
+{{ partial "img.html" (dict "src" $dest "alt" .PlainText "widths" (slice 480 800 1200) "sizes" "(min-width: 62rem) 46rem, 92vw") }}
+{{- end -}}

@@ -1,0 +1,8 @@
+{{- $type := .Get 0 | default "note" -}}
+{{- $labels := dict "note" "Note" "info" "Good to know" "tip" "Tip" "warning" "Warning" -}}
+<div class="notice notice--{{ $type }}" role="note">
+  <div>
+    <span class="notice__label">{{ index $labels $type | default "Note" }}</span>
+    {{ .Inner | markdownify }}
+  </div>
+</div>

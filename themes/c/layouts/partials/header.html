@@ -1,0 +1,46 @@
+{{- with site.Params.review_banner }}
+<div class="review" role="note"><p class="wrap">{{ . }}</p></div>
+{{- end }}
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__logo" href="{{ partial "u.html" "/" }}" aria-label="KilPen Technical Services, home">
+        <img class="logo--light" src="{{ partial "u.html" (site.Params.logo | default "images/logo.png") }}" alt="KilPen Technical Services" width="300" height="89">
+        <img class="logo--dark" src="{{ partial "u.html" (site.Params.logo_darkmode | default "images/logo-darkmode.png") }}" alt="KilPen Technical Services" width="300" height="89">
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <ul class="nav__menu" id="nav-menu">
+        {{- $here := strings.TrimSuffix "/" (partial "u.html" .RelPermalink) }}
+        {{- range site.Menus.main }}
+          {{- if .HasChildren }}
+            {{- $in := false }}
+            {{- range .Children }}{{ if eq (strings.TrimSuffix "/" (partial "u.html" .URL)) $here }}{{ $in = true }}{{ end }}{{ end }}
+            <li class="nav__group">
+              <button class="nav__link{{ if $in }} is-here{{ end }}" type="button" aria-expanded="false">{{ .Name }}</button>
+              <ul class="nav__sub">
+                {{- range .Children }}
+                  {{- $u := partial "u.html" .URL }}
+                  <li><a href="{{ $u }}"{{ if eq (strings.TrimSuffix "/" $u) $here }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+                {{- end }}
+              </ul>
+            </li>
+          {{- else if ne (partial "u.html" .URL) "/" }}
+            {{- $u := partial "u.html" .URL }}
+            {{- $base := strings.TrimSuffix "/" $u }}
+            <li><a class="nav__link{{ if and (ne $base $here) (hasPrefix $here (print $base "/")) }} is-here{{ end }}" href="{{ $u }}"{{ if eq $base $here }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+        {{- end }}
+        {{- with site.Params.navigation_button }}
+          {{- if .enable }}
+            <li class="nav__cta"><a class="btn" href="{{ partial "u.html" .link }}">{{ .label }}</a></li>
+          {{- end }}
+        {{- end }}
+      </ul>
+      {{- if site.Params.theme_switcher }}
+      <button class="mode" type="button" data-mode-toggle aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      {{- end }}
+    </nav>
+  </div>
+</header>

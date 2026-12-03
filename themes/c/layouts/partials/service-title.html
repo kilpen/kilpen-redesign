@@ -1,0 +1,4 @@
+{{- /* A service's name is the title of the page it links to ("IT Operations"), falling back to the feature's own title. Context: a home-page feature. */ -}}
+{{- $t := .title -}}
+{{- with site.GetPage (printf "/pages/%s" (strings.Trim (.button.link | default "") "/")) }}{{ $t = .Title }}{{ end -}}
+{{- return $t -}}

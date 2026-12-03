@@ -1,0 +1,7 @@
+{{- with .Params.social }}
+<ul class="icons">
+  {{- range . }}
+    <li><a href="{{ .link }}" rel="noopener nofollow" aria-label="{{ $.Title }} on {{ .name | title }}" title="{{ .name | title }}">{{ partial "social-icon.html" .name }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

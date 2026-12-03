@@ -1,0 +1,15 @@
+<article class="entry{{ if not .Params.image }} entry--bare{{ end }}">
+  {{- with .Params.image }}
+    <a class="entry__thumb" href="{{ partial "u.html" $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+      {{ partial "img.html" (dict "src" . "ratio" 1.0 "anchor" "Smart" "widths" (slice 120 240) "sizes" "120px" "alt" "") }}
+    </a>
+  {{- end }}
+  <div>
+    <p class="stamp">
+      {{- with .Date }}{{ if not .IsZero }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "Jan 2, 2006" }}</time>{{ end }}{{ end }}
+      {{- range first 1 (.GetTerms "categories") }}<a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    </p>
+    <h3><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ .Params.description | default .Summary | plainify | truncate 150 }}</p>
+  </div>
+</article>

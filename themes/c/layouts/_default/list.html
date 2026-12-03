@@ -1,0 +1,18 @@
+{{ define "main" }}
+  {{- $parent := false }}
+  {{- if eq .Kind "term" }}{{ $parent = dict "name" (.Parent.Title | default (.Data.Plural | title)) "url" .Parent.RelPermalink }}{{ end }}
+  {{ partial "page-head.html" (dict "page" . "parent" $parent "kind" "split") }}
+  <section class="section">
+    <div class="wrap">
+      {{- with .Content }}
+        <div class="prose prose--wide" style="margin-bottom: var(--s7)">{{ . }}</div>
+      {{- end }}
+      <div class="entries">
+        {{- range .Paginator.Pages }}
+          {{ partial "entry.html" . }}
+        {{- end }}
+      </div>
+      {{ partial "pagination.html" . }}
+    </div>
+  </section>
+{{ end }}

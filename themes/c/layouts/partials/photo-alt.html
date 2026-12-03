@@ -1,0 +1,10 @@
+{{- /* Alt text for the known brand photographs, keyed by file name: it describes the scene and claims nothing more. Context: dict "src" "fallback" */ -}}
+{{- $alts := dict
+  "hero-aloha-team" "Four people in maroon aloha shirts working at a lanai table by the ocean"
+  "ct-mountain-us" "Christopher F. in a maroon aloha shirt and Elmer in a slate-blue one beside the circuit-wrapped KilPen truck, with Koa the Rottweiler sitting beside Elmer and the green Koʻolau ridges behind"
+  "card-it-ops" "A man in a maroon aloha shirt at a desk with two monitors, one showing a helpdesk queue and one a board of green status lights"
+  "card-consulting" "Two people talking at a sunlit table with a tablet of charts between them"
+  "card-bespoke" "A person working at a lamp-lit desk at night in front of racks of servers"
+-}}
+{{- $key := path.BaseName (.src | default "") -}}
+{{- return (index $alts $key | default .fallback | default "") -}}

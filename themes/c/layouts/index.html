@@ -1,0 +1,88 @@
+{{ define "main" }}
+  {{- with .Params.banner }}
+  <section class="hero" aria-labelledby="hero-title">
+    {{- with .image }}
+    <figure class="photo hero__photo">
+      {{ partial "img.html" (dict "src" . "pre" "1248x808 Bottom" "widths" (slice 480 800 1248) "sizes" "(min-width: 62rem) 80vw, 100vw" "alt" (partial "photo-alt.html" (dict "src" .)) "priority" true) }}
+    </figure>
+    {{- end }}
+    <div class="cloth hero__cloth">
+      <h1 id="hero-title">{{ .title | markdownify }}</h1>
+      <p>{{ .content | markdownify }}</p>
+      <a class="btn" href="{{ partial "u.html" "booking/" }}">Book a time to talk</a>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with site.GetPage "/about" }}
+  <section class="statement">
+    <div class="wrap statement__grid">
+      <p class="statement__big">{{ .Params.description }}</p>
+      <div class="statement__more">
+        {{- with index (findRE `^[^.]+\.` .Plain 1) 0 }}<p>{{ . }}</p>{{ end }}
+        <a class="more" href="{{ partial "u.html" .RelPermalink }}">About the company</a>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- $quotes := slice }}
+  {{- with site.GetPage "sections/testimonial" }}{{ if and .Params.enable .Params.testimonials }}{{ $quotes = .Params.testimonials }}{{ end }}{{ end }}
+
+  {{- with .Params.features }}
+  <section class="services" id="services" aria-labelledby="services-title">
+    <span class="kapa" aria-hidden="true"></span>
+    <h2 class="visually-hidden" id="services-title">What we do</h2>
+    {{- range $i, $f := . }}
+      {{- $title := partial "service-title.html" $f }}
+      {{- $alt := partial "photo-alt.html" (dict "src" $f.image "fallback" $title) }}
+      {{- if eq $i 0 }}
+    <article class="service service--window wrap">
+      <figure class="photo service__photo">
+        {{ partial "img.html" (dict "src" $f.image "widths" (slice 480 800 1200 1600) "sizes" "(min-width: 62rem) 66vw, 88vw" "alt" $alt) }}
+      </figure>
+      <div class="service__body">
+        <h3>{{ $title }}</h3>
+        <p class="service__tag">{{ $f.content | markdownify }}</p>
+        {{- if $f.button.enable }}<a class="more" href="{{ partial "u.html" $f.button.link }}">More about {{ $title }}</a>{{ end }}
+      </div>
+      <ul class="strip">
+        {{- range $f.bulletpoints }}<li>{{ . | markdownify }}</li>{{ end }}
+      </ul>
+    </article>
+      {{- else if eq $i 1 }}
+    <article class="service service--type">
+      <div class="wrap">
+        <h3 class="visually-hidden">{{ $title }}</h3>
+        <p class="service__pull">{{ $f.content | markdownify }}</p>
+        <div class="service__body">
+          <ul class="niho-list">
+            {{- range $f.bulletpoints }}<li>{{ . | markdownify }}</li>{{ end }}
+          </ul>
+          {{- if $f.button.enable }}<a class="more" href="{{ partial "u.html" $f.button.link }}">More about {{ $title }}</a>{{ end }}
+        </div>
+      </div>
+    </article>
+      {{- else }}
+    <article class="service service--night">
+      <figure class="photo service__photo">
+        {{ partial "img.html" (dict "src" $f.image "widths" (slice 480 800 1200 1600) "sizes" "100vw" "alt" $alt) }}
+      </figure>
+      <div class="service__card">
+        <h3>{{ $title }}</h3>
+        <p class="service__tag">{{ $f.content | markdownify }}</p>
+        <ul class="niho-list">
+          {{- range $f.bulletpoints }}<li>{{ . | markdownify }}</li>{{ end }}
+        </ul>
+        {{- if $f.button.enable }}<a class="more" href="{{ partial "u.html" $f.button.link }}">More about {{ $title }}</a>{{ end }}
+      </div>
+    </article>
+      {{- end }}
+      {{- /* one client quote after each service, only while the testimonial section is enabled */ -}}
+      {{- with index $quotes $i }}{{ partial "said.html" . }}{{ end }}
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{ partial "closing.html" (dict "photo" true) }}
+{{ end }}

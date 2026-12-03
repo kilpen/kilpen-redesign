@@ -1,0 +1,5 @@
+{{- /* Root-relative links in Markdown go through the subpath helper; relative and external links pass through. */ -}}
+{{- $d := .Destination -}}
+{{- if and (hasPrefix $d "/") (not (hasPrefix $d "//")) }}{{ $d = partial "u.html" $d }}{{ end -}}
+<a href="{{ $d | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

@@ -1,0 +1,74 @@
+{{ define "main" }}
+  <div class="wrap">
+      <div class="person">
+        <div class="person__portrait">
+          {{ partial "portrait.html" (dict "page" . "sizes" "(min-width: 62rem) 224px, 136px") }}
+        </div>
+        <div class="person__body">
+          <p class="crumb"><a href="{{ partial "u.html" "/" }}">Home</a><span aria-hidden="true">/</span><a href="{{ partial "u.html" "authors/" }}">The people</a></p>
+          <h1>{{ .Title }}</h1>
+          <div class="prose">
+            {{ .Content }}
+          </div>
+          {{- with .Params.email }}<p><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+          {{ partial "social-row.html" . }}
+
+          {{- with .Params.secure_contact }}
+          <section class="secure" id="secure-contact" aria-labelledby="secure-title">
+            <h2 id="secure-title">Secure contact</h2>
+            <p class="secure__intro">For anything sensitive, use one of these end-to-end encrypted channels instead of ordinary email.</p>
+            <ul class="secure__list">
+              {{- with .pgp }}
+              <li>
+                <span class="secure__label">PGP public key</span>
+                <div>
+                  <a href="{{ partial "u.html" .key }}" download>Download the key (.asc)</a>
+                  <code class="secure__id">{{ .fingerprint }}</code>
+                </div>
+              </li>
+              {{- end }}
+              {{- with .flowcrypt }}
+              <li>
+                <span class="secure__label">Send files securely</span>
+                <div><a href="{{ . }}" rel="noopener">FlowCrypt secure drop</a></div>
+              </li>
+              {{- end }}
+              {{- with .simplex }}
+              <li>
+                <span class="secure__label">SimpleX</span>
+                <div><a href="{{ .link }}" rel="noopener nofollow">Connect on SimpleX</a></div>
+                {{- with .qr }}<a href="{{ partial "u.html" . }}" class="secure__qr"><img src="{{ partial "u.html" . }}" alt="SimpleX contact QR code" width="160" height="160" loading="lazy"></a>{{ end }}
+              </li>
+              {{- end }}
+              {{- with .telegram }}
+              <li>
+                <span class="secure__label">Telegram</span>
+                <div><a href="{{ .link }}" rel="noopener nofollow">@{{ .handle }}</a></div>
+                {{- with .qr }}<a href="{{ partial "u.html" . }}" class="secure__qr"><img src="{{ partial "u.html" . }}" alt="Telegram @{{ $.Params.secure_contact.telegram.handle }} QR code" width="160" height="185" loading="lazy"></a>{{ end }}
+              </li>
+              {{- end }}
+              {{- with .session }}
+              <li id="session">
+                <span class="secure__label">Session ID</span>
+                <div><code class="secure__id">{{ . }}</code></div>
+              </li>
+              {{- end }}
+            </ul>
+          </section>
+          {{- end }}
+
+          {{- $posts := where (where site.RegularPages "Params.author" .Title) "Section" "in" (slice "blog" "client-security-guides") }}
+          {{- with $posts }}
+          <section class="byline-posts" aria-labelledby="byline-title">
+            <h2 id="byline-title">Written by {{ $.Title }}</h2>
+            <ul>
+              {{- range first 6 .ByDate.Reverse }}
+              <li><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time></li>
+              {{- end }}
+            </ul>
+          </section>
+          {{- end }}
+        </div>
+      </div>
+  </div>
+{{ end }}

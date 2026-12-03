@@ -1,0 +1,9 @@
+{{- /* One client quote, set in the flow of the page. Context: a testimonial map (content, name, designation). */ -}}
+<div class="said wrap">
+  <div class="said__grid">
+    <figure>
+      <blockquote><p>“{{ .content | markdownify }}”</p></blockquote>
+      <figcaption>{{ .name }}, {{ .designation }}</figcaption>
+    </figure>
+  </div>
+</div>

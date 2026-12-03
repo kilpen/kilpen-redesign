@@ -1,0 +1,12 @@
+{{ define "main" }}
+  {{ partial "page-head.html" (dict "page" . "kind" "split") }}
+  <section class="section">
+    <div class="wrap">
+      <ul class="tags tags--terms">
+        {{- range .Pages.ByTitle }}
+          <li><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a> <span>{{ len .Pages }}</span></li>
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+{{ end }}

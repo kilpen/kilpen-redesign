@@ -1,0 +1,51 @@
+{{ define "main" }}
+  <div class="wrap">
+    <header class="people-head">
+      <p class="crumb"><a href="{{ partial "u.html" "/" }}">Home</a></p>
+      <h1>{{ .Title }}</h1>
+    </header>
+    {{- $core := where .Pages "Params.group" "core" }}
+    {{- $partners := where .Pages "Params.group" "partner" }}
+    {{- $rest := .Pages | complement $core $partners }}
+
+    {{- with $core }}
+    <div class="principals">
+      {{- range .ByWeight }}
+      <article class="principal">
+        <a href="{{ partial "u.html" .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "portrait.html" (dict "page" . "class" "initial--big" "sizes" "(min-width: 62rem) 200px, 104px") }}</a>
+        <div>
+          <h2><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></h2>
+          <p>{{ .Params.description }}</p>
+          {{- with .Params.secure_contact }}{{ partial "secure-contact-icons.html" (dict "page" $ "sc" .) }}{{ end }}
+          {{ partial "social-row.html" . }}
+        </div>
+      </article>
+      {{- end }}
+    </div>
+    <div class="koa">
+      <figure class="photo koa__photo">
+        {{ partial "img.html" (dict "src" "images/ct-mountain-us.png" "pre" "424x424 BottomRight" "ratio" 0.8 "anchor" "Top" "widths" (slice 424) "sizes" "(min-width: 62rem) 22rem, 70vw" "alt" "Koa, a black-and-tan Rottweiler, sitting on the road in front of the KilPen truck") }}
+      </figure>
+      <p class="cloth koa__cloth">And Koa, the office Rottweiler.</p>
+    </div>
+    {{- end }}
+
+    {{- with (union $partners $rest) }}
+    <h2 class="subhead">Trusted collaborators</h2>
+    <ul class="roster">
+      {{- range .ByWeight }}
+      <li>
+        {{ partial "portrait.html" (dict "page" . "sizes" "52px") }}
+        <div>
+          <h3><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></h3>
+          <p>{{ .Params.description }}</p>
+          {{- with .Params.secure_contact }}{{ partial "secure-contact-icons.html" (dict "page" $ "sc" .) }}{{ end }}
+          {{ partial "social-row.html" . }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    <div style="height: var(--s9)"></div>
+  </div>
+{{ end }}

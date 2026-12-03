@@ -1,0 +1,3 @@
+{{ define "main" }}
+  {{ partial "article.html" (dict "page" . "parent" (dict "name" "Blog" "url" "blog/" "all" "All posts")) }}
+{{ end }}

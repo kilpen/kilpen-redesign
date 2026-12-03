@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <section class="lost">
+    <figure class="photo lost__photo">
+      {{ partial "img.html" (dict "src" "images/ct-mountain-us.png" "pre" "1024x330 Top" "widths" (slice 480 760 1024) "sizes" "(min-width: 62rem) 62vw, 100vw" "alt" "The green Koʻolau ridges under a blue sky with a few clouds" "priority" true) }}
+    </figure>
+    <div class="cloth lost__cloth">
+      <h1>Nothing on this side of the ridge</h1>
+      <p>The page you're looking for doesn't exist or has moved.</p>
+      <a class="btn" href="{{ partial "u.html" "/" }}">Back to the home page</a>
+    </div>
+  </section>
+{{ end }}

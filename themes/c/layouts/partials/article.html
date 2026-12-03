@@ -1,0 +1,58 @@
+{{- /* Shared by blog and security-guide singles. Context: dict "page" . "parent" (dict "name" "url" "all") */ -}}
+{{- $p := .page -}}
+{{- /* "On this page" is built from the rendered top-level headings (h1 and h2 in the body), because Hugo's own table starts at h2 and some posts use h1 for their sections. */ -}}
+{{- $heads := findRE `<h[12] id="[^"]+"[^>]*>.*?</h[12]>` $p.Content -}}
+{{- $hasToc := gt (len $heads) 2 -}}
+{{- $toc := slice -}}
+{{- range $heads -}}
+  {{- $id := index (index (findRESubmatch `id="([^"]+)"` . 1) 0) 1 -}}
+  {{- $toc = $toc | append (printf `<li><a href="#%s">%s</a></li>` $id (. | plainify | htmlUnescape | htmlEscape)) -}}
+{{- end -}}
+{{- $toc = printf "<ol>%s</ol>" (delimit $toc "") | safeHTML -}}
+{{ partial "page-head.html" (dict "page" $p "parent" .parent "kind" "article") }}
+<section class="section">
+  <div class="wrap">
+    {{- with $p.Params.image }}
+    <figure class="photo article-hero" style="margin: 0 0 var(--s7)">
+      {{ partial "img.html" (dict "src" . "widths" (slice 480 800 1200 1600) "sizes" "(min-width: 80rem) 76rem, 92vw" "alt" "" "priority" true) }}
+    </figure>
+    {{- end }}
+    <div class="article-grid">
+      {{- if $hasToc }}
+      <aside class="side side--sticky">
+        <div>
+          <nav aria-label="On this page">
+            <h2>On this page</h2>
+            {{ $toc }}
+          </nav>
+        </div>
+      </aside>
+      {{- end }}
+      <div class="prose">
+        {{- if $hasToc }}
+        <details class="toc-fold">
+          <summary>On this page</summary>
+          <nav aria-label="On this page, short list">{{ $toc }}</nav>
+        </details>
+        {{- end }}
+        {{ $p.Content }}
+        {{- with ($p.GetTerms "tags") }}
+        <ul class="tags" aria-label="Tags">
+          {{- range . }}<li><a href="{{ partial "u.html" .RelPermalink }}">#{{ .Title }}</a></li>{{ end }}
+        </ul>
+        {{- end }}
+        {{- with where $p.CurrentSection.RegularPages "RelPermalink" "ne" $p.RelPermalink }}
+        <nav class="more-list" aria-labelledby="more-title">
+          <h2 id="more-title">More in {{ $.parent.name }}</h2>
+          <ul>
+            {{- range first 12 . }}
+            <li><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></li>
+            {{- end }}
+          </ul>
+          <p><a class="more" href="{{ partial "u.html" $.parent.url }}">{{ $.parent.all }}</a></p>
+        </nav>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
