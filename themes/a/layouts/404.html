@@ -1,0 +1,19 @@
+{{ define "main" }}
+  <section class="lost">
+    <div class="wrap">
+      <div class="grid">
+        <p class="lost__num num" aria-hidden="true">404</p>
+        <div class="lost__text">
+          <h1>This page drifted out to sea</h1>
+          <p class="stand">The page you were looking for doesn&rsquo;t exist or has moved. These will get you back to shore.</p>
+          <ul class="bars">
+            <li><a href="{{ partial "u.html" "/" }}">The front page</a></li>
+            <li><a href="{{ "it-ops/" | partial "u.html" }}">IT Operations</a>, <a href="{{ "technology-consulting/" | partial "u.html" }}">Technology Consulting</a> and <a href="{{ "bespoke-services/" | partial "u.html" }}">Bespoke Services</a></li>
+            <li><a href="{{ "blog/" | partial "u.html" }}">The Knowledge Share</a></li>
+            <li><a href="{{ "contact/" | partial "u.html" }}">Contact us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}

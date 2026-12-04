@@ -1,0 +1,50 @@
+<footer class="foot ink">
+  <div class="wrap">
+    <div class="rule rule--rev" aria-hidden="true"></div>
+    <div class="grid foot__main">
+      <div class="foot__brand">
+        {{- $l := resources.Get "images/logo.png" }}{{ $d := resources.Get "images/logo-darkmode.png" }}
+        <span class="foot__label">
+          <img class="logo--light" src="{{ (partial "u.html" $l.RelPermalink) }}" alt="KilPen Technical Services" width="150" height="45" loading="lazy" />
+          <img class="logo--dark" src="{{ (partial "u.html" $d.RelPermalink) }}" alt="KilPen Technical Services" width="150" height="45" loading="lazy" />
+        </span>
+        <p>IT services and consulting for nonprofits and mission-driven organizations, from Honolulu since 2016.</p>
+      </div>
+      <nav class="foot__col" aria-label="Services">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="{{ "it-ops/" | partial "u.html" }}">IT Operations</a></li>
+          <li><a href="{{ "technology-consulting/" | partial "u.html" }}">Technology Consulting</a></li>
+          <li><a href="{{ "bespoke-services/" | partial "u.html" }}">Bespoke Services</a></li>
+          <li><a href="{{ "client-security-guides/" | partial "u.html" }}">Client Security Guides</a></li>
+        </ul>
+      </nav>
+      <nav class="foot__col" aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="{{ "about/" | partial "u.html" }}">About KilPen</a></li>
+          <li><a href="{{ "authors/" | partial "u.html" }}">The people</a></li>
+          <li><a href="{{ "blog/" | partial "u.html" }}">Knowledge Share</a></li>
+          <li><a href="{{ "contact/" | partial "u.html" }}">Contact</a></li>
+          <li><a href="{{ "booking/" | partial "u.html" }}">Book an appointment</a></li>
+        </ul>
+      </nav>
+      <nav class="foot__col" aria-label="Elsewhere">
+        <h2>Elsewhere</h2>
+        <ul>
+          {{- range site.Menus.footer }}
+            <li><a href="{{ if hasPrefix .URL "http" }}{{ .URL }}{{ else }}{{ .URL | partial "u.html" }}{{ end }}"{{ if hasPrefix .URL "http" }} rel="noopener"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+          {{- range site.Data.social.main }}
+            <li><a href="{{ .link }}" rel="noopener nofollow">{{ if eq .name "github" }}GitHub{{ else if eq .name "linkedin" }}LinkedIn{{ else }}{{ .name | title }}{{ end }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+    </div>
+    <div class="foot__base">
+      <span>&copy; {{ now.Year }} KilPen Technical Services LLC</span>
+      <span>Information Technology with Aloha</span>
+      <span>Set in Besley, Literata and Stardos Stencil</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,26 @@
+{{- /* Page opener. dict: page, kicker, kickerLink, title, stand, meta (HTML), face (image path), tally (dict n, label) */ -}}
+{{- $p := .page -}}
+<header class="opener{{ if .face }} opener--author{{ end }}">
+  <div class="wrap">
+    <div class="grid">
+      <div class="opener__margin">
+        {{- with .face }}
+          <div class="opener__face">{{ partial "img.html" (dict "src" . "alt" (printf "Portrait of %s" (partial "name.html" $p.Title)) "widths" (slice 220 330) "sizes" "200px" "eager" true) }}</div>
+        {{- end }}
+        <p class="kicker">
+          {{- if .kickerLink }}<a href="{{ .kickerLink }}">{{ .kicker }}</a>{{ else }}{{ .kicker | default "KilPen" }}{{ end -}}
+        </p>
+        {{- with .tally }}
+          <p class="tally"><span class="num">{{ .n }}</span><span>{{ .label }}</span></p>
+        {{- end }}
+        {{- with .meta }}{{ . }}{{ end }}
+      </div>
+      <div class="opener__main">
+        <h1>{{ .title | default $p.Title }}</h1>
+        {{- with (.stand | default $p.Params.description) }}
+          <p class="stand">{{ . | markdownify }}</p>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</header>

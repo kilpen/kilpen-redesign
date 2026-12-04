@@ -1,0 +1,47 @@
+{{- /* Responsive photo. dict: src (site path like /images/x.webp), alt, widths (slice), sizes, ratio (h/w float, optional crop),
+       anchor, class, eager (bool). Falls back to the plain file when it is not a processable asset. */ -}}
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $widths := .widths | default (slice 480 800 1200) -}}
+{{- $anchor := .anchor | default "Smart" -}}
+{{- $res := false -}}
+{{- if not (hasPrefix $src "http") }}{{ $res = resources.Get (strings.TrimPrefix "/" $src) }}{{ end -}}
+{{- if and $res (in (slice "image/png" "image/jpeg" "image/webp") $res.MediaType.Type) -}}
+  {{- $ratio := .ratio -}}
+  {{- $set := slice -}}
+  {{- $imgs := slice -}}
+  {{- range $widths -}}
+    {{- $w := . -}}
+    {{- if le $w $res.Width -}}
+      {{- if $ratio -}}
+        {{- $h := int (math.Round (mul $w $ratio)) -}}
+        {{- if le $h $res.Height -}}
+          {{- $imgs = $imgs | append ($res.Fill (printf "%dx%d webp q78 %s" $w $h $anchor)) -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $imgs = $imgs | append ($res.Resize (printf "%dx webp q78" $w)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $imgs -}}
+    {{- if $ratio -}}
+      {{- $w := $res.Width -}}{{- $h := int (math.Round (mul $w $ratio)) -}}
+      {{- if gt $h $res.Height }}{{ $h = $res.Height }}{{ $w = int (math.Round (div $h $ratio)) }}{{ end -}}
+      {{- $imgs = slice ($res.Fill (printf "%dx%d webp q78 %s" $w $h $anchor)) -}}
+    {{- else -}}
+      {{- $imgs = slice ($res.Resize (printf "%dx webp q78" $res.Width)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $imgs }}{{ $set = $set | append (printf "%s %dw" (partial "u.html" .RelPermalink) .Width) }}{{ end -}}
+  {{- $last := index $imgs (sub (len $imgs) 1) -}}
+  {{- $style := "" -}}
+  {{- if .duo -}}
+    {{- /* Even out the duotone: measure the plate's mean luminance (a 1px resize) and lift dark sources, hold back light ones. */ -}}
+    {{- $lum := 0.3 }}{{ with ($res.Resize "1x1 png").Colors }}{{ $lum = (index . 0).Luminance }}{{ end -}}
+    {{- if gt $lum 0.5 }}{{ $style = "--duo-b:.66;--duo-c:1.35" }}{{ else if gt $lum 0.32 }}{{ $style = "--duo-b:.8;--duo-c:1.25" }}{{ else if gt $lum 0.18 }}{{ $style = "--duo-b:.84;--duo-c:1.3" }}{{ else if lt $lum 0.05 }}{{ $style = "--duo-b:2.7;--duo-c:.95" }}{{ else if lt $lum 0.11 }}{{ $style = "--duo-b:1.9;--duo-c:1" }}{{ end -}}
+    {{- $style = printf "%s;--lum:%.2f" $style $lum | strings.TrimPrefix ";" -}}
+  {{- end -}}
+  <img {{ with .class }}class="{{ . }}" {{ end }}{{ with $style }}style="{{ . | safeCSS }}" {{ end }}src="{{ (partial "u.html" $last.RelPermalink) }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ $alt }}" {{ if .eager }}fetchpriority="high"{{ else }}loading="lazy" decoding="async"{{ end }} />
+{{- else -}}
+  <img {{ with .class }}class="{{ . }}" {{ end }}src="{{ if hasPrefix $src "http" }}{{ $src }}{{ else }}{{ $src | partial "u.html" }}{{ end }}" alt="{{ $alt }}" {{ if not .eager }}loading="lazy" decoding="async"{{ end }} />
+{{- end -}}

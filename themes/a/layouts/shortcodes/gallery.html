@@ -1,0 +1,9 @@
+{{- $dir := strings.TrimSuffix "/" (.Get "dir") -}}
+<div class="gallery">
+  {{- range resources.Match (printf "%s/*" $dir) }}
+    {{- if in (slice "image/png" "image/jpeg" "image/webp") .MediaType.Type }}
+      {{- $t := .Fill "480x360 webp q78 Smart" }}
+      <a href="{{ (partial "u.html" .RelPermalink) }}"><img src="{{ (partial "u.html" $t.RelPermalink) }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="Gallery photograph" loading="lazy" decoding="async" /></a>
+    {{- end }}
+  {{- end }}
+</div>

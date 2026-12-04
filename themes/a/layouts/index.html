@@ -1,0 +1,157 @@
+{{ define "main" }}
+  {{- $testi := site.GetPage "sections/testimonial" }}
+  {{- $cta := site.GetPage "sections/call-to-action" }}
+  {{- $posts := first 4 (where site.RegularPages "Section" "blog") }}
+  {{- $n := 1 }}
+  {{- with .Params.banner }}
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 class="hero__title" id="hero-title">{{ .title | markdownify }}</h1>
+      <div class="grid hero__body">
+        {{- with .image }}
+        <figure class="hero__fig">
+          {{ partial "img.html" (dict "src" . "alt" "Four KilPen team members in aloha shirts working on laptops at a round wooden table on an oceanfront lanai, palms and surf behind them" "widths" (slice 640 960 1248) "ratio" 0.58 "anchor" "Bottom" "sizes" "(min-width: 900px) 76vw, 100vw" "eager" true) }}
+          <figcaption>The team at work on an oceanfront lanai. Most of our clients are an ocean away; the work travels fine.</figcaption>
+        </figure>
+        {{- end }}
+        <div class="hero__stand">
+          <p class="stand">{{ .content | markdownify }}</p>
+          <p class="hero__act">
+            <a class="btn" href="{{ "booking/" | partial "u.html" }}">Book a consultation</a>
+            <a href="{{ "contact/" | partial "u.html" }}">or write to us</a>
+          </p>
+        </div>
+        <div class="hero__side">
+          <nav class="contents" aria-label="On this page">
+            <ol>
+              <li><a href="#what-we-do">What we do</a></li>
+              {{- if and $testi $testi.Params.enable }}<li><a href="#what-clients-say">What clients say</a></li>{{ end }}
+              {{- if $posts }}<li><a href="#from-the-notebook">From the notebook</a></li>{{ end }}
+              {{- if and $cta $cta.Params.enable }}<li><a href="#start-a-conversation">Start a conversation</a></li>{{ end }}
+            </ol>
+          </nav>
+          <dl class="glance">
+            <div><dt>Founded</dt><dd>2016, family-owned and veteran-founded</dd></div>
+            <div><dt>Works with</dt><dd>Nonprofits and mission-driven organizations, worldwide</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="sec" id="what-we-do" aria-labelledby="h-what">
+    <div class="wrap">
+      <div class="rule" aria-hidden="true"></div>
+      <div class="grid sec__head">
+        <p class="sec__num num" aria-hidden="true">{{ $n }}</p>
+        <div class="sec__title">
+          <h2 id="h-what">Technology services built around your mission</h2>
+          <p class="stand">Enterprise-quality solutions at nonprofit-friendly terms, tailored to your needs, timeline and budget.</p>
+        </div>
+      </div>
+      <div class="spread">
+        {{- range $i, $f := .Params.features }}
+          <article class="svc{{ if eq $i 0 }} svc--lead{{ end }}">
+            {{- with $f.image }}
+              <a class="svc__photo{{ if $i }} duo{{ end }}" href="{{ $f.button.link | partial "u.html" }}" tabindex="-1" aria-hidden="true">
+                {{- if eq $i 0 }}
+                  {{ partial "img.html" (dict "src" . "alt" "" "widths" (slice 640 1000 1600) "ratio" 0.5625 "sizes" "(min-width: 900px) 58vw, 100vw") }}
+                {{- else }}
+                  {{ partial "img.html" (dict "src" . "alt" "" "duo" true "widths" (slice 480 800 1200 1440) "ratio" 0.625 "sizes" "(min-width: 900px) 46vw, 100vw") }}
+                {{- end }}
+              </a>
+            {{- end }}
+            <div class="svc__text">
+              <h3><a href="{{ $f.button.link | partial "u.html" }}">{{ $f.title }}</a></h3>
+              <p class="svc__tag">{{ $f.content | markdownify }}</p>
+              <ul class="bars">
+                {{- range $f.bulletpoints }}
+                  <li>{{ . | markdownify }}</li>
+                {{- end }}
+              </ul>
+              {{- if $f.button.enable }}
+                <p class="svc__more"><a href="{{ $f.button.link | partial "u.html" }}">More on {{ $f.title }}</a></p>
+              {{- end }}
+            </div>
+          </article>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+
+  {{- with $testi }}
+    {{- if .Params.enable }}
+      {{- $n = add $n 1 }}
+      <section class="sec sec--quiet" id="what-clients-say" aria-labelledby="h-say">
+        <div class="wrap">
+          <div class="rule" aria-hidden="true"></div>
+          <div class="grid sec__head">
+            <p class="sec__num num" aria-hidden="true">{{ $n }}</p>
+            <div class="sec__title">
+              <h2 id="h-say">{{ partial "sc.html" .Params.title }}</h2>
+            </div>
+          </div>
+          {{- /* One quote at most, set quietly; the owner decides whether any stay. */}}
+          {{- range first 1 .Params.testimonials }}
+            <figure class="say grid">
+              {{- with $testi.Params.description }}<p class="say__note">{{ . | markdownify }}</p>{{ end }}
+              <blockquote><p>{{ .content | markdownify }}</p></blockquote>
+              <figcaption>{{ .name }}, {{ .designation }}</figcaption>
+            </figure>
+          {{- end }}
+        </div>
+      </section>
+    {{- end }}
+  {{- end }}
+
+  {{- if $posts }}
+    {{- $n = add $n 1 }}
+    <section class="sec" id="from-the-notebook" aria-labelledby="h-notes">
+      <div class="wrap">
+        <div class="rule" aria-hidden="true"></div>
+        <div class="grid sec__head">
+          <p class="sec__num num" aria-hidden="true">{{ $n }}</p>
+          <div class="sec__title">
+            <h2 id="h-notes">From the notebook</h2>
+            <p class="stand">We write up what we learn on the job: how-tos and guides you can use whether or not you work with us.</p>
+          </div>
+        </div>
+        <div class="index">
+          {{- range $posts }}
+            {{ partial "entry.html" (dict "page" . "level" 3 "thumb" true) }}
+          {{- end }}
+        </div>
+        <p class="index__all grid"><span><a href="{{ "blog/" | partial "u.html" }}">All of the Knowledge Share</a> and the <a href="{{ "client-security-guides/" | partial "u.html" }}">client security guides</a></span></p>
+      </div>
+    </section>
+  {{- end }}
+
+  {{- with $cta }}
+    {{- if .Params.enable }}
+      {{- $n = add $n 1 }}
+      <section class="ink" id="start-a-conversation" aria-labelledby="h-talk">
+        <div class="wrap">
+          <div class="grid talk">
+            {{- with .Params.image }}
+              <div class="talk__fig">
+                {{ partial "img.html" (dict "src" . "alt" "Christopher F. and Elmer in aloha shirts standing beside the KilPen Cybertruck, wrapped in a red and grey circuit-trace design, with Koa the Rottweiler sitting at their feet and the Koʻolau mountains behind" "widths" (slice 520 800 1024) "ratio" 1.1 "anchor" "Center" "sizes" "(min-width: 900px) 40vw, 100vw") }}
+              </div>
+            {{- end }}
+            <p class="talk__num num" aria-hidden="true">{{ $n }}</p>
+            <div class="talk__text">
+              <h2 id="h-talk">{{ partial "sc.html" .Params.title }}</h2>
+              <p>{{ .Params.description | markdownify }}</p>
+              {{- if .Params.button.enable }}
+                <p class="hero__act"><a class="btn btn--rev" href="{{ .Params.button.link | partial "u.html" }}">{{ partial "sc.html" .Params.button.label }}</a> <a href="{{ "booking/" | partial "u.html" }}">or book a time</a></p>
+              {{- end }}
+            </div>
+            {{- if .Params.image }}
+              <p class="talk__cap">Christopher F., Elmer and Koa with the truck, under the Ko&#699;olau range on O&#699;ahu&rsquo;s windward side.</p>
+            {{- end }}
+          </div>
+        </div>
+      </section>
+    {{- end }}
+  {{- end }}
+{{ end }}

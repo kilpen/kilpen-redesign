@@ -1,0 +1,31 @@
+{{ define "main" }}
+  {{- $meta := partial "post-meta.html" . }}
+  {{ partial "opener.html" (dict "page" . "kicker" .Parent.Title "kickerLink" (partial "u.html" .Parent.RelPermalink) "meta" $meta) }}
+  <article class="wrap">
+    {{- with .Params.image }}
+      <figure class="plate plate--post grid">
+        <div class="plate__img duo">
+          {{ partial "img.html" (dict "src" . "alt" "" "duo" true "widths" (slice 640 900 1280) "ratio" 0.5 "sizes" "(min-width: 900px) 46rem, 100vw" "eager" true) }}
+        </div>
+      </figure>
+    {{- end }}
+    <div class="grid body">
+      <aside class="body__margin">
+        {{ partial "toc.html" (dict "page" .) }}
+      </aside>
+      <div class="body__main">
+        <div class="prose prose--cap">
+          {{ .Content }}
+        </div>
+        {{ partial "endmark.html" . }}
+        {{- with (.GetTerms "tags") }}
+          <p class="filed">Tagged {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ (partial "u.html" $t.RelPermalink) }}">{{ $t.Title }}</a>{{ end }}</p>
+        {{- end }}
+        <nav class="turn" aria-label="More from {{ .Parent.Title }}">
+          {{- with .PrevInSection }}<a class="turn__prev" href="{{ (partial "u.html" .RelPermalink) }}" rel="prev"><span>Earlier</span>{{ .Title }}</a>{{ end }}
+          {{- with .NextInSection }}<a class="turn__next" href="{{ (partial "u.html" .RelPermalink) }}" rel="next"><span>Later</span>{{ .Title }}</a>{{ end }}
+        </nav>
+      </div>
+    </div>
+  </article>
+{{ end }}

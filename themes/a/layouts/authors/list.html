@@ -1,0 +1,48 @@
+{{ define "main" }}
+  {{- $core := where .Pages "Params.group" "core" }}
+  {{- $partners := where .Pages "Params.group" "partner" }}
+  <header class="opener opener--people">
+    <div class="wrap">
+      <div class="grid">
+        <div class="opener__margin">
+          <p class="kicker">The people</p>
+          <h1>{{ partial "sc.html" .Title }}</h1>
+          <p class="stand">A small senior team in Honolulu, and the collaborators we bring in when a job calls for them.</p>
+        </div>
+        <div class="opener__main people__list">
+          {{- range $core.ByWeight }}
+            {{- $person := . }}
+            <article class="person">
+              {{- with .Params.image }}
+                <a class="person__face" href="{{ (partial "u.html" $person.RelPermalink) }}" tabindex="-1" aria-hidden="true">{{ partial "img.html" (dict "src" . "alt" "" "widths" (slice 220 330) "sizes" "232px" "eager" true) }}</a>
+              {{- end }}
+              <h2><a href="{{ (partial "u.html" .RelPermalink) }}">{{ partial "name.html" .Title }}</a></h2>
+              <p class="person__role">{{ .Params.description }}</p>
+              {{- with .Params.secure_contact }}
+                {{ partial "secure-contact-icons.html" (dict "page" $person "sc" .) }}
+              {{- end }}
+              {{- with .Params.social }}
+                <ul class="marks" aria-label="Elsewhere">
+                  {{- range . }}<li><a href="{{ .link }}" rel="noopener nofollow" aria-label="{{ .name | title }}" title="{{ .name | title }}">{{ partial "social-icon.html" .name }}</a></li>{{ end }}
+                </ul>
+              {{- end }}
+            </article>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </header>
+  {{- if $partners }}
+    <div class="wrap">
+      <div class="rule" aria-hidden="true"></div>
+      <section class="grid people people--partners" aria-labelledby="h-partners">
+        <h2 class="people__label" id="h-partners">Trusted collaborators</h2>
+        <ul class="roster">
+          {{- range $partners.ByWeight }}
+            <li><a href="{{ (partial "u.html" .RelPermalink) }}">{{ .Title }}</a><span>{{ .Params.description }}</span></li>
+          {{- end }}
+        </ul>
+      </section>
+    </div>
+  {{- end }}
+{{ end }}

@@ -1,0 +1,4 @@
+{{- /* Service and about pages are written in Title Case; the theme sets its headings in sentence case. Posts are left as written. */ -}}
+{{- $sc := false -}}
+{{- with .Page.File }}{{ $sc = or (eq .Section "about") (in (slice "it-ops" "technology-consulting" "bespoke-services") .ContentBaseName) }}{{ end -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ if $sc }}{{ partial "sc.html" (.PlainText | htmlUnescape) }}{{ else }}{{ .Text }}{{ end }}</h{{ .Level }}>

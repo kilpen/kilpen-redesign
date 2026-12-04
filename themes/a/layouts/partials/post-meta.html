@@ -1,0 +1,11 @@
+<dl class="meta">
+  {{- with .Params.author }}
+    {{- $a := index (where (where site.RegularPages "Section" "authors") "Title" .) 0 }}
+    <div><dt>By</dt><dd>{{ if $a }}<a href="{{ (partial "u.html" $a.RelPermalink) }}">{{ partial "name.html" . }}</a>{{ else }}{{ partial "name.html" . }}{{ end }}</dd></div>
+  {{- end }}
+  {{- if not .Date.IsZero }}<div><dt>Published</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></dd></div>{{ end }}
+  <div><dt>Reading time</dt><dd>{{ .ReadingTime }} {{ if eq .ReadingTime 1 }}minute{{ else }}minutes{{ end }}</dd></div>
+  {{- with (.GetTerms "categories") }}
+    <div><dt>Filed under</dt><dd>{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ (partial "u.html" $t.RelPermalink) }}">{{ $t.Title }}</a>{{ end }}</dd></div>
+  {{- end }}
+</dl>

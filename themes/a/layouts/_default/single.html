@@ -1,0 +1,48 @@
+{{ define "main" }}
+  {{- $base := "" }}{{ with .File }}{{ $base = .ContentBaseName }}{{ end }}
+  {{- $photos := dict
+      "it-ops" (dict "src" "/images/card-it-ops.webp" "alt" "A man in a maroon aloha shirt at a desk with two monitors showing a ticket queue and a grid of green status lights, a KP mug beside the keyboard" "cap" "Tickets on one screen, the status of every machine on the other.")
+      "technology-consulting" (dict "src" "/images/card-consulting.webp" "alt" "A consultant in an aloha shirt and a client talking across a table with a tablet and an open notebook between them, palms outside the window" "cap" "Most consulting starts like this: a table, a notebook and a plain conversation.")
+      "bespoke-services" (dict "src" "/images/card-bespoke.webp" "alt" "A man working at a desk under a lamp at night, in front of racks of servers" "cap" "Some work is done quietly, after hours.") }}
+  {{- $ph := index $photos $base }}
+  {{- if $ph }}
+    <header class="opener opener--photo">
+      <div class="wrap">
+        <div class="grid">
+          <figure class="opener__fig">
+            {{ partial "img.html" (dict "src" $ph.src "alt" $ph.alt "widths" (slice 640 1000 1600) "ratio" 0.5 "sizes" "(min-width: 900px) 76vw, 100vw" "eager" true) }}
+          </figure>
+          <div class="opener__margin">
+            <p class="kicker">Services</p>
+            <p class="opener__cap">{{ $ph.cap }}</p>
+          </div>
+          <div class="opener__main">
+            <h1>{{ .Title }}</h1>
+            {{- with .Params.description }}<p class="stand">{{ . | markdownify }}</p>{{ end }}
+          </div>
+        </div>
+      </div>
+    </header>
+  {{- else }}
+    {{ partial "opener.html" (dict "page" . "kicker" "KilPen") }}
+  {{- end }}
+  <div class="wrap">
+    <div class="grid body">
+      <aside class="body__margin">
+        {{ partial "toc.html" (dict "page" . "sc" (not (not $ph))) }}
+        {{- if $ph }}
+          <div class="aside-note">
+            <p>Want to talk it through first? No obligation, just a conversation.</p>
+            <p><a class="btn btn--small" href="{{ "booking/" | partial "u.html" }}">Book a consultation</a></p>
+          </div>
+        {{- end }}
+      </aside>
+      <div class="body__main">
+        <div class="prose{{ if $ph }} prose--cap{{ end }}">
+          {{ .Content }}
+        </div>
+        {{- if $ph }}{{ partial "endmark.html" . }}{{ end }}
+      </div>
+    </div>
+  </div>
+{{ end }}

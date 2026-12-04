@@ -1,0 +1,49 @@
+{{ define "main" }}
+  {{- $action := site.Params.contact_form_action }}
+  {{- $c := site.GetPage "authors/chris" }}
+  <div class="wrap">
+    <div class="grid reach">
+      <div class="reach__intro">
+        <p class="kicker">{{ .Title }}</p>
+        <h1 class="h1">Tell us what you need</h1>
+        <p class="stand">A few lines is enough: who you are, what&rsquo;s going on, and how soon it matters. We usually reply within one or two business days.</p>
+        <div class="reach__notes">
+          <div class="aside-note">
+            <h2>Prefer to talk it through?</h2>
+            <p>Book a time that works for you. No obligation, just a conversation about your technology needs.</p>
+            <p><a href="{{ "booking/" | partial "u.html" }}">Book an appointment</a></p>
+          </div>
+          <div class="aside-note">
+            <h2>Confidentiality first</h2>
+            <p>Every inquiry is handled with discretion from the first message.{{ with $c }}{{ if .Params.secure_contact }} For anything sensitive, use <a href="{{ (partial "u.html" .RelPermalink) }}#secure-contact">Christopher F.&rsquo;s secure contact options</a> (PGP, SimpleX, Session).{{ end }}{{ end }}</p>
+          </div>
+        </div>
+      </div>
+      <form class="form" action="{{ $action }}" method="POST"{{ if not $action }} aria-describedby="form-off"{{ end }}>
+        {{- if not $action }}
+          <p class="form__off" id="form-off">Preview: the form is disabled here.</p>
+        {{- end }}
+        <fieldset{{ if not $action }} disabled{{ end }}>
+          <legend class="sr">Send us a message</legend>
+          <div class="field">
+            <label for="name">Name <span class="req">required</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">required</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.org" required />
+          </div>
+          <div class="field">
+            <label for="message">Message <span class="req">required</span></label>
+            <textarea id="message" name="message" rows="8" placeholder="How can we help?" required></textarea>
+          </div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAAdIQa_aNTq9GHKE"></div>
+          <button class="btn" type="submit">Send message</button>
+        </fieldset>
+      </form>
+    </div>
+  </div>
+  {{- if $action }}
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  {{- end }}
+{{ end }}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ site.LanguageCode | default "en-us" }}" class="no-js">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {{- with site.Params.review_banner }}
+    <p class="review" role="note">{{ . }}</p>
+    {{- end }}
+    {{ partial "header.html" . }}
+    <main id="main">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+    {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+    <script src="{{ (partial "u.html" $js.RelPermalink) }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{{- /* Index row. dict: page, thumb (bool), level (heading level, default 2), lead (bool) */ -}}
+{{- $p := .page -}}
+<article class="entry grid{{ if and .thumb $p.Params.image }} entry--thumb{{ end }}{{ if .lead }} entry--lead{{ end }}">
+  <p class="entry__date">
+    {{- if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2 January 2006" }}</time>{{ end -}}
+    {{- if .lead }}<span>Latest</span>{{ end -}}
+  </p>
+  <div class="entry__body">
+    <h{{ .level | default 2 }} class="entry__title"><a href="{{ (partial "u.html" $p.RelPermalink) }}">{{ $p.Title }}</a></h{{ .level | default 2 }}>
+    <p class="entry__sum">{{ $p.Params.description | default $p.Summary | plainify | truncate (cond (default false .lead) 260 190) }}</p>
+    {{- with $p.GetTerms "categories" }}
+      <p class="entry__cat">Filed under {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ (partial "u.html" $t.RelPermalink) }}">{{ $t.Title }}</a>{{ end }}</p>
+    {{- end }}
+  </div>
+  {{- if and .thumb $p.Params.image }}
+    <a class="entry__thumb duo" href="{{ (partial "u.html" $p.RelPermalink) }}" tabindex="-1" aria-hidden="true">
+      {{ partial "img.html" (dict "src" $p.Params.image "alt" "" "duo" true "widths" (slice 240 480 720) "ratio" 0.75 "sizes" (cond (default false .lead) "280px" "190px")) }}
+    </a>
+  {{- end }}
+</article>

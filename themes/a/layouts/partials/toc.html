@@ -1,0 +1,14 @@
+{{- /* Margin contents list for long pages. dict: page, sc (bool: sentence-case the entries) */ -}}
+{{- $p := .page -}}{{- $sc := .sc -}}
+{{- $hs := slice -}}
+{{- range $p.Fragments.Headings }}{{ if eq .Level 2 }}{{ $hs = $hs | append . }}{{ else }}{{ range .Headings }}{{ if eq .Level 2 }}{{ $hs = $hs | append . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- if gt (len $hs) 2 }}
+<details class="toc" open>
+  <summary>On this page</summary>
+  <ol>
+    {{- range $hs }}
+      <li><a href="#{{ .ID }}">{{ if $sc }}{{ partial "sc.html" (.Title | plainify | htmlUnescape) }}{{ else }}{{ .Title | plainify | htmlUnescape }}{{ end }}</a></li>
+    {{- end }}
+  </ol>
+</details>
+{{- end }}

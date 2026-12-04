@@ -1,0 +1,14 @@
+{{- /* Site URL helper. Takes "blog/", "/blog/", a (partial "u.html" .RelPermalink) or a resource RelPermalink and returns a
+       root-relative path WITHOUT the baseURL sub-path ("/blog/"). With relativeURLs = true Hugo then rewrites it
+       to a truly relative link ("../../blog/"), which is the only form that works under /a/ on a static host:
+       relURL/(partial "u.html" .RelPermalink) already contain "/a/", and the relativiser would turn them into "../../a/blog/".
+       External URLs, anchors and mailto: pass through untouched. */ -}}
+{{- $u := . | default "" -}}
+{{- $out := $u -}}
+{{- if and $u (not (findRE `^([a-z][a-z0-9+.-]*:|#|//)` $u)) -}}
+  {{- $base := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+  {{- if not (hasPrefix $u "/") }}{{ $u = printf "/%s" $u }}{{ end -}}
+  {{- if and $base (or (eq $u $base) (hasPrefix $u (printf "%s/" $base))) }}{{ $u = strings.TrimPrefix $base $u }}{{ end -}}
+  {{- $out = $u | default "/" -}}
+{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,34 @@
+{{ define "main" }}
+  {{ partial "opener.html" (dict "page" . "kicker" "The company") }}
+  <div class="wrap">
+    {{- with .Params.image }}
+      <figure class="plate grid">
+        <div class="plate__img">
+          {{ partial "img.html" (dict "src" . "alt" "Christopher F. and Elmer in aloha shirts standing beside the KilPen Cybertruck, wrapped in a red and grey circuit-trace design, with Koa the Rottweiler sitting at their feet and the Koʻolau mountains behind" "widths" (slice 520 800 1024) "ratio" 0.66 "anchor" "Center" "sizes" "(min-width: 900px) 76vw, 100vw" "eager" true) }}
+        </div>
+        <figcaption>Christopher F., Elmer and Koa, the office Rottweiler, with the KilPen truck under the Ko&#699;olau range.</figcaption>
+      </figure>
+    {{- end }}
+    <div class="grid body">
+      <aside class="body__margin">
+        <dl class="glance glance--always">
+          <div><dt>Founded</dt><dd>2016</dd></div>
+          <div><dt>Based</dt><dd>Honolulu, O&#699;ahu</dd></div>
+          <div><dt>Ownership</dt><dd>Family-owned, veteran-founded</dd></div>
+          <div><dt>Works with</dt><dd>Nonprofits, social enterprises and mission-driven organizations</dd></div>
+        </dl>
+        <ul class="aside-links">
+          <li><a href="{{ "authors/" | partial "u.html" }}">Meet the people</a></li>
+          <li><a href="{{ "contact/" | partial "u.html" }}">Start a conversation</a></li>
+        </ul>
+      </aside>
+      <div class="body__main">
+        <div class="prose prose--cap">
+          {{ .Content }}
+          <p><a class="btn" href="{{ "contact/" | partial "u.html" }}">Get in touch</a></p>
+        </div>
+        {{ partial "endmark.html" . }}
+      </div>
+    </div>
+  </div>
+{{ end }}

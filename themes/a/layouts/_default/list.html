@@ -1,0 +1,17 @@
+{{ define "main" }}
+  {{- $kicker := "KilPen" }}
+  {{- if eq .Kind "term" }}{{ $kicker = .Parent.Title }}{{ end }}
+  {{- $count := len .Pages }}
+  {{ partial "opener.html" (dict "page" . "kicker" $kicker "kickerLink" (cond (eq .Kind "term") (partial "u.html" .Parent.RelPermalink) "") "tally" (cond (and (eq .Kind "term") (gt $count 0)) (dict "n" $count "label" (cond (eq $count 1) "note filed here" "notes filed here")) false)) }}
+  <div class="wrap">
+    {{- with .Content }}
+      <div class="grid body"><div class="prose body__main">{{ . }}</div></div>
+    {{- end }}
+    <div class="index">
+      {{- range .Paginator.Pages }}
+        {{ partial "entry.html" (dict "page" . "thumb" true) }}
+      {{- end }}
+    </div>
+    {{ partial "pagination.html" . }}
+  </div>
+{{ end }}

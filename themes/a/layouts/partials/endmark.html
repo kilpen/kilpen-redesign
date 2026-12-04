@@ -1,0 +1,2 @@
+{{- $m := resources.Get "images/favicon.png" -}}
+{{- with $m }}{{ $s := .Resize "120x webp q85" }}<span class="endmark" aria-hidden="true"><img src="{{ partial "u.html" $s.RelPermalink }}" alt="" width="60" height="60" loading="lazy" /></span>{{ end -}}

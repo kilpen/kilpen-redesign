@@ -1,0 +1,5 @@
+{{- /* Sentence-case labels on the pages whose headings are sentence-cased too (see render-heading.html). */ -}}
+{{- $sc := false -}}{{- with .Page.File }}{{ $sc = in (slice "it-ops" "technology-consulting" "bespoke-services") .ContentBaseName }}{{ end -}}
+{{- $style := .Get "style" | default "solid" -}}
+{{- $link := .Get "link" -}}
+<a class="btn{{ if eq $style "outline" }} btn--line{{ end }}" href="{{ if hasPrefix $link "http" }}{{ $link }}{{ else }}{{ $link | partial "u.html" }}{{ end }}"{{ with .Get "rel" }} rel="{{ . }}"{{ end }}>{{ if $sc }}{{ partial "sc.html" (.Get "label") }}{{ else }}{{ .Get "label" }}{{ end }}</a>

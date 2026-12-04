@@ -1,0 +1,16 @@
+{{ define "main" }}
+  {{- $guides := eq .Section "client-security-guides" }}
+  {{- $all := .RegularPagesRecursive.ByDate.Reverse }}
+  {{- $count := len $all }}
+  {{- $label := cond $guides "guides for clients" "notes so far" }}
+  {{- with index $all 0 }}{{ if not .Date.IsZero }}{{ $label = printf "%s, the latest from %s" $label (.Date.Format "January 2006") }}{{ end }}{{ end }}
+  {{ partial "opener.html" (dict "page" . "kicker" (cond $guides "For clients" "From the notebook") "tally" (dict "n" $count "label" $label)) }}
+  <div class="wrap">
+    <div class="index">
+      {{- range $i, $p := .Paginator.Pages }}
+        {{ partial "entry.html" (dict "page" $p "thumb" (not $guides) "lead" (and (not $guides) (eq $i 0) (eq $.Paginator.PageNumber 1))) }}
+      {{- end }}
+    </div>
+    {{ partial "pagination.html" . }}
+  </div>
+{{ end }}

@@ -1,0 +1,11 @@
+{{- /* Class-based Chroma so code is coloured by the theme's own tokens in both modes (hugo.toml asks for inline monokai). */ -}}
+{{- $lang := .Type -}}
+<div class="code">
+  {{- with $lang }}<span class="code__lang" aria-hidden="true">{{ . }}</span>{{ end }}
+  {{- if $lang }}
+    {{- $opts := merge .Options (dict "noClasses" false) -}}
+    {{ transform.Highlight .Inner $lang $opts }}
+  {{- else }}
+    <pre tabindex="0"><code>{{ .Inner }}</code></pre>
+  {{- end }}
+</div>

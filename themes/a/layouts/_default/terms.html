@@ -1,0 +1,12 @@
+{{ define "main" }}
+  {{ partial "opener.html" (dict "page" . "kicker" "Knowledge Share" "kickerLink" ("blog/" | partial "u.html")) }}
+  <div class="wrap">
+    <div class="grid body">
+      <ul class="terms body__main">
+        {{- range .Pages.ByTitle }}
+          <li><a href="{{ (partial "u.html" .RelPermalink) }}">{{ .Title }}</a> <span>{{ len .Pages }}</span></li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+{{ end }}

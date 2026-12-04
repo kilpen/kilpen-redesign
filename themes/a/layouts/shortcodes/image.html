@@ -1,0 +1,4 @@
+<figure class="fig">
+  {{ partial "img.html" (dict "src" (.Get "src") "alt" (.Get "alt") "widths" (slice 640 900 1400) "sizes" "(min-width: 900px) 720px, 100vw") }}
+  {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
