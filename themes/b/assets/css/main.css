@@ -583,11 +583,11 @@ main::before {
 .post__main h2 a:hover { color: var(--signal-ink); }
 .post__main p { margin-top: .7rem; color: var(--ink-2); max-width: 36em; }
 .post__pic { grid-column: -3 / -1; position: relative; display: block; background: var(--ink); }
-.post__pic img { width: 100%; filter: grayscale(1) contrast(.7) brightness(1.75); transition: filter .2s; }
-.post__pic::after { content: ""; position: absolute; inset: 0; background: var(--signal); mix-blend-mode: color; transition: opacity .2s; }
+.post__pic img { width: 100%; filter: none; transition: filter .2s; }
+.post__pic::after { content: ""; position: absolute; inset: 0; background: var(--signal); mix-blend-mode: color; opacity: 0; transition: opacity .2s; }
 .post__pic::before { content: ""; position: absolute; inset: -.6rem; pointer-events: none; background: linear-gradient(var(--line-2), var(--line-2)) 0 0 / .8rem 1px no-repeat, linear-gradient(var(--line-2), var(--line-2)) 0 0 / 1px .8rem no-repeat, linear-gradient(var(--line-2), var(--line-2)) 0 100% / .8rem 1px no-repeat, linear-gradient(var(--line-2), var(--line-2)) 0 100% / 1px .8rem no-repeat; }
-.post:hover .post__pic img, .post__pic:focus img { filter: none; }
-.post:hover .post__pic::after { opacity: 0; }
+.post:hover .post__pic img, .post__pic:focus img { filter: grayscale(1) contrast(.7) brightness(1.75); }
+.post:hover .post__pic::after, .post__pic:focus::after { opacity: 1; }
 .post--lead { padding-bottom: var(--s7); }
 .post--lead .post__main { grid-column: span 5; }
 .post--lead .post__main h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: .98; }

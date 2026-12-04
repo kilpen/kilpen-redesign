@@ -121,8 +121,8 @@ The review said the idea was right but turned down too far. What changed:
 - **Service pages**: the service photo as fig. 1 with a caption (`data/figures.yaml`), runs of "bold line +
   list" turned into a three-column ruled parts list (regex in `_default/single.html`), sticky contents + CTA.
 - **Posts**: sticky "on this page" in columns 2 to 3 for posts of 6 min or more with 3+ sections; header art
-  cropped 9:4, capped at 22.5rem, with crop marks. In lists the neon art is small, framed and duotone
-  (ink + maroon), colour on hover.
+  cropped 9:4, capped at 22.5rem, with crop marks. In lists the neon art is small, framed and in full colour,
+  duotone (ink + maroon) on hover.
 - **Code**: `_markup/render-codeblock.html` asks Chroma for classes (site config has `noClasses = true`, which
   the theme can't change); palette tokens `--code-k/-s/-n` on `--paper-2`, comments in `--ink-3` (4.76:1 light,
   6.26:1 dark), all in Martian Mono.
@@ -140,8 +140,7 @@ The review said the idea was right but turned down too far. What changed:
 - **Author page**: no name row (the H1 says it); the secure-channel chips are gone from the person page (they stay
   on the people list card) and one row links down to the Secure contact table; a body shorter than 12 words is
   hidden when a description exists, since it only repeats the role.
-- **Blog thumbnails**: lifted duotone (`grayscale + contrast(.7) + brightness(1.75)`, maroon laid over with
-  `mix-blend-mode: color`), so the subject reads at rest; full colour on hover.
+- **Blog thumbnails**: full colour at rest; on hover (or focus) they switch to the lifted duotone (`grayscale + contrast(.7) + brightness(1.75)`, maroon laid over with `mix-blend-mode: color`). Inverted 2026-12-04 at Christopher F.'s request.
 - **Post header crop**: 9:4 anchored to `Top`; a post can set `image_anchor` in front matter (any Hugo anchor).
 - **"On this page"**: the section being read gets `aria-current`, bold ink and a trace tick (small
   IntersectionObserver in `site.js`), on posts and service pages.
