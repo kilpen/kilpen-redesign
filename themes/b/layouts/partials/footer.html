@@ -39,7 +39,7 @@
     </div>
     <dl class="tb__strip" aria-label="Title block">
       <div class="tb__f tb__f--title"><dt>Title</dt><dd>Information Technology with Aloha</dd></div>
-      <div class="tb__f tb__f--dwg"><dt>Dwg no.</dt><dd>KP-{{ printf "%04d" (mod (crypto.FNV32a .RelPermalink) 10000) }}</dd></div>
+      <div class="tb__f tb__f--dwg"><dt>Dwg no.</dt><dd>KP-{{ printf "%04d" (mod (hash.FNV32a .RelPermalink) 10000) }}</dd></div>
       <div class="tb__f tb__f--rev"><dt>Rev</dt><dd><time datetime="{{ now.Format "2006-01-02" }}">{{ now.Format "2006-01-02" }}</time></dd></div>
       <div class="tb__f"><dt>Sheet</dt><dd>{{ if .IsHome }}Home{{ else }}{{ partial "name.html" .Title }}{{ end }}</dd></div>
       <div class="tb__f"><dt>Drawn at</dt><dd>Honolulu, O’ahu</dd></div>
