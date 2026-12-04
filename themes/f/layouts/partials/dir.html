@@ -1,0 +1,4 @@
+{{- /* Internal page link with a trailing slash ("/authors" -> "/authors/"), via u.html. */ -}}
+{{- $u := partial "u.html" . -}}
+{{- if and (hasPrefix $u "/") (not (findRE `(\.[a-z0-9]+|/|#.*)$` $u)) }}{{ $u = printf "%s/" $u }}{{ end -}}
+{{- return $u -}}

@@ -1,0 +1,27 @@
+{{- /* Responsive photo. dict: src (site path, e.g. /images/x.webp), alt, widths (slice), sizes, ratio (h/w, optional crop),
+       anchor, class, eager. Falls back to the plain file if it is not a processable asset. */ -}}
+{{- $src := .src -}}{{- $widths := .widths | default (slice 480 800 1200) -}}{{- $anchor := .anchor | default "Smart" -}}
+{{- $res := false -}}
+{{- if not (hasPrefix $src "http") }}{{ $res = resources.Get (strings.TrimPrefix "/" $src) }}{{ end -}}
+{{- if and $res (in (slice "image/png" "image/jpeg" "image/webp") $res.MediaType.Type) -}}
+  {{- $ratio := .ratio -}}{{- $imgs := slice -}}
+  {{- $all := $widths | append $res.Width -}}
+  {{- range $all -}}
+    {{- $w := . -}}
+    {{- if le $w $res.Width -}}
+      {{- if $ratio -}}
+        {{- $h := int (math.Round (mul $w $ratio)) -}}
+        {{- if gt $h $res.Height }}{{ $h = $res.Height }}{{ $w = int (math.Round (div $h $ratio)) }}{{ end -}}
+        {{- $imgs = $imgs | append ($res.Fill (printf "%dx%d webp q80 %s" $w $h $anchor)) -}}
+      {{- else -}}
+        {{- $imgs = $imgs | append ($res.Resize (printf "%dx webp q80" $w)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $set := slice -}}
+  {{- range $imgs }}{{ $set = $set | append (printf "%s %dw" (partial "u.html" .RelPermalink) .Width) }}{{ end -}}
+  {{- $last := index $imgs (sub (len $imgs) 1) -}}
+  <img {{ with .class }}class="{{ . }}" {{ end }}src="{{ partial "u.html" $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ .alt | default "" }}" {{ if .eager }}fetchpriority="high"{{ else }}loading="lazy" decoding="async"{{ end }} />
+{{- else -}}
+  <img {{ with .class }}class="{{ . }}" {{ end }}src="{{ if hasPrefix $src "http" }}{{ $src }}{{ else }}{{ partial "u.html" $src }}{{ end }}" alt="{{ .alt | default "" }}" {{ if not .eager }}loading="lazy" decoding="async"{{ end }} />
+{{- end -}}

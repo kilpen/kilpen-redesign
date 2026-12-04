@@ -1,0 +1,39 @@
+{{ define "main" }}
+  <section class="letter letter--list letter--people wrap">
+    {{ partial "opener.html" (dict "page" . "lead" .Params.description) }}
+    {{- $core := where .Pages "Params.group" "core" }}
+    {{- $partners := where .Pages "Params.group" "partner" }}
+    <section class="people" aria-labelledby="core-title">
+      <header class="people__head">
+        <h2 id="core-title">The people behind KilPen</h2>
+        <p>Core team</p>
+      </header>
+      <ul class="people__row">
+        {{- range $core.ByWeight }}
+        {{ partial "person.html" (dict "page" .) }}
+        {{- end }}
+        <li class="person person--koa">
+          <span class="person__stamp"><span class="stamp stamp--portrait stamp--koa"><span class="stamp__paper">{{ partial "koa.html" . }}<span class="stamp__legend"><span>Koa</span><span>KilPen</span></span></span></span></span>
+          <div class="person__text">
+            <h3>Koa</h3>
+            <p class="person__role">Office Rottweiler</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    {{- if $partners }}
+    <section class="sheet partners" aria-labelledby="partners-title">
+      <header class="partners__head">
+        <h2 id="partners-title">Trusted collaborators</h2>
+        <p>Partners</p>
+      </header>
+      <ul class="partners__list">
+        {{- range $partners.ByWeight }}
+        <li><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a><span class="typed">{{ .Params.description }}</span></li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </section>
+  {{ partial "reply.html" . }}
+{{ end }}

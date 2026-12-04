@@ -1,0 +1,36 @@
+{{- /* Responsive webp from assets/. dict: src, alt, widths (slice), sizes, ratio (h/w; crops with Fill), anchor,
+       pre (a Crop spec applied first), class, eager (bool). Anything that isn't a processable image falls back to <img>. */ -}}
+{{- $src := strings.TrimPrefix "/" (.src | string) -}}
+{{- $res := resources.Get $src -}}
+{{- $alt := .alt | default "" -}}
+{{- $ok := false -}}
+{{- with $res }}{{ if in (slice "jpeg" "png" "webp") .MediaType.SubType }}{{ $ok = true }}{{ end }}{{ end -}}
+{{- if $ok -}}
+  {{- with .pre }}{{ $res = $res.Crop . }}{{ end -}}
+  {{- $ratio := .ratio | default 0.0 | float -}}
+  {{- $anchor := .anchor | default "Center" -}}
+  {{- $max := $res.Width -}}
+  {{- if gt $ratio 0.0 -}}
+    {{- $byH := int (math.Floor (div (float $res.Height) $ratio)) -}}
+    {{- if lt $byH $max }}{{ $max = $byH }}{{ end -}}
+  {{- end -}}
+  {{- $want := .widths | default (slice 480 800 1200 1600) -}}
+  {{- $ws := slice -}}
+  {{- range $want }}{{ if lt . $max }}{{ $ws = $ws | append . }}{{ end }}{{ end -}}
+  {{- $ws = $ws | append (cond (gt $max (index $want (sub (len $want) 1))) (index $want (sub (len $want) 1)) $max) | uniq -}}
+  {{- $set := slice -}}
+  {{- $last := false -}}
+  {{- range $ws -}}
+    {{- $img := false -}}
+    {{- if gt $ratio 0.0 -}}
+      {{- $img = $res.Fill (printf "%dx%d %s webp q78" . (int (math.Round (mul (float .) $ratio))) $anchor) -}}
+    {{- else -}}
+      {{- $img = $res.Resize (printf "%dx webp q78" .) -}}
+    {{- end -}}
+    {{- $set = $set | append (printf "%s %dw" (partial "u.html" $img.RelPermalink) $img.Width) -}}
+    {{- $last = $img -}}
+  {{- end -}}
+<img src="{{ partial "u.html" $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ $alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+{{- else -}}
+<img src="{{ partial "u.html" .src }}" alt="{{ $alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if not .eager }} loading="lazy" decoding="async"{{ end }}>
+{{- end -}}

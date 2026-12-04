@@ -1,0 +1,13 @@
+{{- /* Aluminium asset tag. dict: ref (string), rows (slice of dict k v [href]), class, label (aria-label). */ -}}
+<aside class="tag{{ with .class }} {{ . }}{{ end }}" aria-label="{{ .label | default "Page details" }}">
+  <p class="tag__owner">Property of KilPen Technical Services</p>
+  {{- with .ref }}<p class="tag__ref"><span class="sr">Reference </span>{{ . }}</p>{{ end }}
+  {{- with .rows }}
+  <dl class="tag__rows">
+    {{- range . }}
+    <div><dt>{{ .k }}</dt><dd>{{ with .href }}<a href="{{ . }}">{{ end }}{{ .v }}{{ if .href }}</a>{{ end }}</dd></div>
+    {{- end }}
+  </dl>
+  {{- end }}
+  <span class="tag__bars" aria-hidden="true"></span>
+</aside>

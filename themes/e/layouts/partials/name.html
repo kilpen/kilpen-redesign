@@ -1,0 +1,3 @@
+{{- /* Two people at KilPen are called Chris; the author page titled "Christopher" is shown as "Christopher F." */ -}}
+{{- $n := . -}}{{- if eq $n "Christopher" }}{{ $n = "Christopher F." }}{{ end -}}
+{{- return $n -}}

@@ -1,0 +1,26 @@
+{{- /* Page title strip. dict: page, title (optional override), about (optional), crumb (bool), class, after (HTML placed
+       beside the title), band (override; "none" for no relief). */ -}}
+{{- $p := .page -}}
+{{- /* Each section opens on a different landform of the same sheet. Long articles get no relief, only the neatline. */ -}}
+{{- $bands := dict "authors" "crest" "pages" "valleys" "client-security-guides" "mouths" "blog" "plain" "contact" "coast" -}}
+{{- $band := .band | default (index $bands $p.Section) | default "plain" -}}
+<header class="head{{ with .class }} {{ . }}{{ end }}{{ if eq $band "none" }} head--bare{{ end }}">
+  {{- if ne $band "none" }}
+  <div class="relief relief--band band--{{ $band }}" aria-hidden="true"></div>
+  {{- end }}
+  <div class="wrap head__inner">
+    <div class="head__text">
+      {{- if .crumb }}
+      {{- with $p.Parent }}{{ if not .IsHome }}
+      <p class="head__crumb"><a href="{{ partial "u.html" .RelPermalink }}">{{ partial "sc.html" .Title }}</a></p>
+      {{- end }}{{ end }}
+      {{- end }}
+      <h1>{{ .title | default (partial "sc.html" $p.Title) }}</h1>
+      {{- with (.about | default $p.Params.description) }}
+      <p class="head__about">{{ . | markdownify }}</p>
+      {{- end }}
+      {{- with .meta }}{{ . }}{{ end }}
+    </div>
+    {{- with .after }}{{ . }}{{ end }}
+  </div>
+</header>

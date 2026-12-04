@@ -1,0 +1,13 @@
+{{- /* One row of the gazetteer: a post or a guide. dict: page, date (bool). */ -}}
+{{- $p := .page -}}
+{{- $h := .h | default 3 -}}
+<li class="entry">
+  <div class="entry__when">
+    {{- if and .date $p.Date (not $p.Date.IsZero) }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2 Jan 2006" }}</time>{{ end }}
+    <span>{{ $p.ReadingTime }} min read</span>
+  </div>
+  <div class="entry__what">
+    {{ printf "<h%d>" $h | safeHTML }}<a href="{{ partial "u.html" $p.RelPermalink }}">{{ $p.Title }}</a>{{ printf "</h%d>" $h | safeHTML }}
+    {{- with $p.Params.description }}<p>{{ . }}</p>{{ end }}
+  </div>
+</li>

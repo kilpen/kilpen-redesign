@@ -1,0 +1,30 @@
+{{ define "main" }}
+  {{- $all := where site.RegularPages "Section" .Section -}}
+  {{- /* Labels are taken from the guide titles: the platform name, or what the guide is for. */ -}}
+  {{- $plat := dict "ios" "iPhone and iPad" "android" "Android" "macos" "macOS" "windows" "Windows" "linux" "Linux" -}}
+  {{ partial "opener.html" (dict "title" .Title "lead" .Params.description "rows" (slice (dict "k" "Guides" "v" (len $all)) (dict "k" "Last revised" "v" ((index $all.ByDate.Reverse 0).Date.Format "2 January 2006")))) }}
+  <div class="wrap">
+    <div class="sheet">
+      <p class="sheet__cols sheet__cols--guides" aria-hidden="true"><span>Ref</span><span>Covers</span><span>Guide</span><span>Sections</span></p>
+      <ul class="guides">
+        {{- range .Paginator.Pages.ByTitle }}
+        {{- $base := .File.ContentBaseName }}
+        {{- $for := "" }}
+        {{- range $k, $v := $plat }}{{ if hasPrefix $base $k }}{{ $for = $v }}{{ end }}{{ end }}
+        {{- if in $base "vendor" }}{{ $for = "Send to vendors" }}{{ else if in $base "third-party" }}{{ $for = "Vendor risk" }}{{ else if in $base "personal-phone" }}{{ $for = "Offboarding: phone" }}{{ else if in $base "personal-computer" }}{{ $for = "Offboarding: computer" }}{{ end }}
+        {{- $n := 0 }}{{ range .Fragments.Headings }}{{ if eq .Level 2 }}{{ $n = add $n 1 }}{{ end }}{{ range .Headings }}{{ if eq .Level 2 }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ end }}
+        <li class="guide">
+          <span class="guide__ref">{{ partial "ref.html" . }}</span>
+          <span class="guide__for">{{ with $for }}<span class="tape tape--sm">{{ . }}</span>{{ end }}</span>
+          <div class="guide__main">
+            <h2 class="row__title"><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></h2>
+            {{- with .Params.description }}<p class="row__desc">{{ . }}</p>{{ end }}
+          </div>
+          <p class="guide__n"><span class="guide__fig">{{ $n }}</span> <span class="guide__unit">{{ if eq $n 1 }}section{{ else }}sections{{ end }}</span></p>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{ partial "pagination.html" . }}
+  </div>
+{{ end }}

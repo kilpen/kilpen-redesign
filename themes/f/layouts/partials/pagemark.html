@@ -1,0 +1,18 @@
+{{- /* Postmark for a page: its own date if it has one, otherwise the section it belongs to. dict: page, waves, class */ -}}
+{{- $p := .page -}}
+{{- $l1 := "KILPEN" -}}{{- $l2 := "" -}}
+{{- if and $p.IsPage (not $p.Date.IsZero) (in (slice "blog" "client-security-guides") $p.Section) -}}
+  {{- $l1 = $p.Date.Format "Jan 2" | upper -}}{{- $l2 = $p.Date.Format "2006" -}}
+{{- else if $p.IsHome }}{{ $l1 = "ALOHA" -}}
+{{- else if eq $p.Section "about" }}{{ $l1 = "ABOUT" -}}
+{{- else if eq $p.Section "authors" }}{{ $l1 = "PEOPLE" -}}
+{{- else if eq $p.Section "blog" }}{{ $l1 = "BLOG" -}}
+{{- else if eq $p.Section "client-security-guides" }}{{ $l1 = "GUIDES" -}}
+{{- else if eq $p.Section "contact" }}{{ $l1 = "CONTACT" -}}
+{{- else if in (slice "taxonomy" "term") $p.Kind }}{{ $l1 = "INDEX" -}}
+{{- else if $p.File -}}
+  {{- if in (slice "it-ops" "technology-consulting" "bespoke-services") $p.File.ContentBaseName }}{{ $l1 = "SERVICES" }}{{ end -}}
+  {{- if eq $p.File.ContentBaseName "booking" }}{{ $l1 = "BOOKING" }}{{ end -}}
+  {{- if eq $p.File.ContentBaseName "privacy-policy" }}{{ $l1 = "PRIVACY" }}{{ end -}}
+{{- end -}}
+{{- partial "postmark.html" (dict "l1" $l1 "l2" $l2 "waves" .waves "class" .class) -}}

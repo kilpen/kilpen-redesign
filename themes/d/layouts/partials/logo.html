@@ -1,0 +1,6 @@
+{{- /* One logo file per mode: the dark variant is only fetched when it is the one shown. site.js keeps the
+       <source> in step with the manual Dark/Light switch. dict: lazy (bool). */ -}}
+<picture>
+  <source srcset="{{ partial "u.html" (site.Params.logo_darkmode | default "images/logo-darkmode.png") }}" media="(prefers-color-scheme: dark)" data-logo-dark>
+  <img src="{{ partial "u.html" (site.Params.logo | default "images/logo.png") }}" alt="KilPen Technical Services, home" width="300" height="89"{{ if .lazy }} loading="lazy"{{ end }}>
+</picture>

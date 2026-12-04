@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <section class="letter letter--list wrap">
+    {{ partial "opener.html" (dict "page" . "lead" .Params.description "title" (cond (eq .Kind "term") (.Data.Term | default .Title) .Title)) }}
+    <div class="sheet">
+      {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+      <ol class="mailbag">
+        {{- range .Paginator.Pages }}
+        {{ partial "entry.html" (dict "page" . "pics" true) }}
+        {{- end }}
+      </ol>
+      {{ partial "pagination.html" . }}
+    </div>
+  </section>
+{{ end }}

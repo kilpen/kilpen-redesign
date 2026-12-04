@@ -1,0 +1,31 @@
+{{ define "main" }}
+  {{- $all := (where site.RegularPages "Section" .Section).ByDate.Reverse -}}
+  {{- $first := eq .Paginator.PageNumber 1 -}}
+  {{ partial "opener.html" (dict "title" .Title "lead" .Params.description "rows" (slice (dict "k" "Entries" "v" (len $all)) (dict "k" "Last entry" "v" ((index $all 0).Date.Format "2 January 2006")) (dict "k" "Sheet" "v" (printf "%d of %d" .Paginator.PageNumber .Paginator.TotalPages)))) }}
+  <div class="wrap">
+    {{- $pages := .Paginator.Pages }}
+    {{- if $first }}
+    {{- with index $pages 0 }}
+    <article class="feature">
+      <a class="feature__art" href="{{ partial "u.html" .RelPermalink }}" tabindex="-1" aria-hidden="true">
+        {{- with .Params.image }}{{ partial "img.html" (dict "src" . "alt" "" "widths" (slice 640 960) "ratio" 0.625 "sizes" "(min-width: 1000px) 720px, 100vw" "eager" true) }}{{ end -}}
+      </a>
+      <div class="feature__text">
+        <p class="feature__ref">{{ partial "ref.html" . }} <span>Latest entry, {{ .Date.Format "2 January 2006" }}</span></p>
+        <h2 class="feature__title"><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></h2>
+        {{- with .Params.description }}<p>{{ . }}</p>{{ end }}
+        <p><a class="more" href="{{ partial "u.html" .RelPermalink }}">Read this entry</a></p>
+      </div>
+    </article>
+    {{- end }}
+    {{- $pages = after 1 $pages }}
+    {{- end }}
+    <div class="sheet">
+      <p class="sheet__cols sheet__cols--rows" aria-hidden="true"><span>Ref</span><span></span><span>Entry</span><span>Logged</span></p>
+      <ul class="rows">
+        {{- range $pages }}{{ partial "row.html" (dict "page" . "thumb" true) }}{{ end }}
+      </ul>
+    </div>
+    {{ partial "pagination.html" . }}
+  </div>
+{{ end }}

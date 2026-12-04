@@ -1,0 +1,13 @@
+{{ define "main" }}
+  {{ partial "opener.html" (dict "title" .Title "lead" .Params.description "rows" (slice (dict "k" "Entries" "v" (len .Pages)))) }}
+  <div class="wrap">
+    {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    <div class="sheet">
+      <p class="sheet__cols sheet__cols--rows sheet__cols--nothumb" aria-hidden="true"><span>Ref</span><span>Entry</span><span>Logged</span></p>
+      <ul class="rows rows--nothumb">
+        {{- range .Paginator.Pages }}{{ partial "row.html" (dict "page" . "thumb" false) }}{{ end }}
+      </ul>
+    </div>
+    {{ partial "pagination.html" . }}
+  </div>
+{{ end }}

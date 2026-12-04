@@ -1,0 +1,30 @@
+{{- /* The closing call to action, laid out as a picture postcard: the photograph, and its written side. */ -}}
+{{- with site.GetPage "sections/call-to-action" }}{{ if .Params.enable }}
+<section class="reply wrap" aria-labelledby="reply-title">
+  {{- with .Params.image }}
+  <figure class="reply__photo">
+    {{ partial "img.html" (dict "src" . "alt" "Christopher, Elmer and Koa the Rottweiler beside the KilPen truck, under the Koʻolau mountains" "ratio" 0.86 "anchor" "Bottom" "widths" (slice 480 720 1024) "sizes" "(min-width: 62rem) 40rem, 92vw") }}
+  </figure>
+  {{- end }}
+  <div class="reply__card">
+    <div class="reply__msg">
+      <h2 id="reply-title">{{ .Params.title }}</h2>
+      <p>{{ .Params.description | markdownify }}</p>
+      {{- if .Params.button.enable }}
+      <p class="reply__go"><a class="btn" href="{{ partial "dir.html" .Params.button.link }}">{{ .Params.button.label }}</a> <a class="reply__alt" href="{{ partial "dir.html" "/booking" }}">or book an appointment</a></p>
+      {{- end }}
+    </div>
+    <div class="reply__addr">
+      <span class="reply__stamp">
+        {{ partial "postmark.html" (dict "l1" "REPLY") }}
+        <span class="stamp stamp--koa"><span class="stamp__paper">{{ partial "koa.html" . }}<span class="stamp__legend"><span>Koa</span></span></span></span>
+      </span>
+      <p class="reply__to typed">
+        <span>KilPen Technical Services</span>
+        <span>Honolulu</span>
+        <span>Hawaii</span>
+      </p>
+    </div>
+  </div>
+</section>
+{{- end }}{{ end }}

@@ -1,0 +1,14 @@
+{{- /* Root-relative URL without the site's base path, so Hugo's relativeURLs pass can make it relative under /d/.
+       External, mail, tel and fragment links pass through. */ -}}
+{{- $u := . | string -}}
+{{- $out := $u -}}
+{{- if not (findRE `^([a-z][a-z0-9+.-]*:|#|//)` $u) -}}
+  {{- $base := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+  {{- $p := $u -}}
+  {{- if not (hasPrefix $p "/") }}{{ $p = print "/" $p }}{{ end -}}
+  {{- if $base -}}
+    {{- if eq $p $base }}{{ $p = "/" }}{{ else if hasPrefix $p (print $base "/") }}{{ $p = strings.TrimPrefix $base $p }}{{ end -}}
+  {{- end -}}
+  {{- $out = $p -}}
+{{- end -}}
+{{- return $out -}}

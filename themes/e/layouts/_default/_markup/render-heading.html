@@ -1,0 +1,7 @@
+{{- /* Page titles are the only h1. A "# Heading" inside content becomes an h2 (marked so it can sit above real h2s). */ -}}
+{{- $l := .Level -}}
+{{- if eq $l 1 -}}
+<h2 id="{{ .Anchor }}" class="part">{{ .Text }}</h2>
+{{- else -}}
+<h{{ $l }} id="{{ .Anchor }}">{{ .Text }}</h{{ $l }}>
+{{- end -}}

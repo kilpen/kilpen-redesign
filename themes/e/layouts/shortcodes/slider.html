@@ -1,0 +1,9 @@
+{{- $dir := strings.TrimSuffix "/" (.Get "dir") -}}
+<div class="strip" role="region" aria-label="Photographs, scroll sideways" tabindex="0">
+  {{- range $i, $r := resources.Match (printf "%s/*" $dir) }}
+    {{- if in (slice "image/png" "image/jpeg" "image/webp") $r.MediaType.Type }}
+      {{- $t := $r.Fit "900x600 webp q78" }}
+      <img src="{{ partial "u.html" $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="Gallery photograph {{ add $i 1 }}" loading="lazy" decoding="async" />
+    {{- end }}
+  {{- end }}
+</div>

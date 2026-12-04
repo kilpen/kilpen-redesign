@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{- /* Service pages get their own plate (the photo from the home page's legend); other pages are plain. */ -}}
+{{- $plate := "" }}{{ $alt := "" }}
+{{- $alts := site.Data.sheet.service_alts }}
+{{- $here := strings.TrimSuffix "/" (partial "u.html" .RelPermalink) }}
+{{- range (site.GetPage "/").Params.features }}{{ if eq .button.link $here }}{{ $plate = .image }}{{ $alt = index $alts $here }}{{ end }}{{ end }}
+{{- if $plate }}
+  {{- $fig := partial "service-plate.html" (dict "src" $plate "alt" $alt) }}
+  {{ partial "sheet-head.html" (dict "page" . "class" "head--plate" "after" $fig) }}
+  <div class="wrap sheet sheet--article">
+    <article class="prose">{{ .Content }}</article>
+    <aside class="legend" aria-label="On this page">
+      {{- if findRE `<h2` .Content 1 }}
+      <details class="contents" open>
+        <summary>On this page</summary>
+        <nav><ol>
+          {{- range .Fragments.Headings }}
+            {{- if eq .Level 2 }}<li><a href="#{{ .ID }}">{{ partial "sc.html" .Title }}</a></li>{{ end }}
+            {{- range .Headings }}{{ if eq .Level 2 }}<li><a href="#{{ .ID }}">{{ partial "sc.html" .Title }}</a></li>{{ end }}{{ end }}
+          {{- end }}
+        </ol></nav>
+      </details>
+      {{- end }}
+    </aside>
+  </div>
+{{- else }}
+  {{ partial "sheet-head.html" (dict "page" . "crumb" false) }}
+  <div class="wrap sheet sheet--article{{ if findRE `<iframe` .Content 1 }} sheet--wide{{ end }}">
+    <article class="prose">{{ .Content }}</article>
+  </div>
+{{- end }}
+{{ end }}

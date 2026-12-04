@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "sheet-head.html" (dict "page" . "crumb" true) }}
+<div class="wrap sheet">
+  <ul class="index">
+    {{- range .Pages.ByTitle }}
+    <li><a href="{{ partial "u.html" .RelPermalink }}">{{ .LinkTitle }}</a><span class="fig">{{ len .Pages }}</span></li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

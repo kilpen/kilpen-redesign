@@ -1,0 +1,77 @@
+{{ define "main" }}
+  {{- $n := partial "name.html" .Title -}}
+  {{- $rows := slice (dict "k" "Name" "v" $n) (dict "k" "Role" "v" .Params.description) (dict "k" "Team" "v" (cond (eq .Params.group "core") "Core" "Partner")) -}}
+  <article class="who">
+    <div class="wrap who__top">
+      {{- if and .Params.image (ne .Params.image "/images/avatar.png") }}
+      <span class="who__face">{{ partial "face.html" (dict "page" . "alt" (printf "Portrait of %s" $n) "eager" true) }}</span>
+      {{- end }}
+      <div class="who__text">
+        <p class="opener__crumb"><a href="{{ partial "u.html" "authors/" }}">Meet the team</a></p>
+        <h1 class="h1">{{ $n }}</h1>
+        {{- with .Params.social }}
+        <ul class="marks" aria-label="{{ $n }} elsewhere">
+          {{- range . }}<li><a href="{{ .link }}" rel="noopener nofollow" aria-label="{{ $n }} on {{ .name | title }}" title="{{ .name | title }}">{{ partial "social-icon.html" .name }}</a></li>{{ end }}
+        </ul>
+        {{- end }}
+      </div>
+      {{ partial "tag.html" (dict "ref" (partial "ref.html" .) "rows" $rows "class" "who__tag" "label" "Staff details") }}
+    </div>
+    <div class="wrap body">
+      {{- with .Params.secure_contact }}
+      <section class="secure" id="secure-contact" aria-labelledby="secure-title">
+        <h2 class="tape" id="secure-title">Secure contact</h2>
+        <p class="secure__note">For anything sensitive, use one of these instead of ordinary email.</p>
+        <div class="sheet">
+          <p class="sheet__cols sheet__cols--secure" aria-hidden="true"><span>Channel</span><span>How to reach {{ $n }}</span><span>Scan</span></p>
+          <ul class="channels">
+            {{- with .pgp }}
+            <li>
+              <h3>PGP public key</h3>
+              <div><a href="{{ partial "u.html" .key }}" download>Download the key (.asc)</a><code class="id">{{ .fingerprint }}</code></div>
+            </li>
+            {{- end }}
+            {{- with .flowcrypt }}
+            <li>
+              <h3>Send files securely</h3>
+              <div><a href="{{ . }}" rel="noopener">FlowCrypt secure drop</a></div>
+            </li>
+            {{- end }}
+            {{- with .simplex }}
+            <li>
+              <h3>SimpleX</h3>
+              <div><a href="{{ .link }}" rel="noopener nofollow">Connect on SimpleX</a></div>
+              {{- with .qr }}<a class="qr" href="{{ partial "u.html" . }}"><img src="{{ partial "u.html" . }}" alt="SimpleX contact QR code" width="132" height="132" loading="lazy" /></a>{{ end }}
+            </li>
+            {{- end }}
+            {{- with .telegram }}
+            <li>
+              <h3>Telegram</h3>
+              <div><a href="{{ .link }}" rel="noopener nofollow">@{{ .handle }}</a></div>
+              {{- with .qr }}<a class="qr" href="{{ partial "u.html" . }}"><img src="{{ partial "u.html" . }}" alt="Telegram @{{ $.Params.secure_contact.telegram.handle }} QR code" width="132" height="153" loading="lazy" /></a>{{ end }}
+            </li>
+            {{- end }}
+            {{- with .session }}
+            <li id="session">
+              <h3>Session ID</h3>
+              <div><code class="id">{{ . }}</code></div>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+      </section>
+      {{- end }}
+      {{- $posts := where (where site.RegularPages "Params.author" .Title) "Section" "in" (slice "blog" "client-security-guides") }}
+      {{- with $posts }}
+      <section class="who__posts" aria-labelledby="posts-title">
+        <h2 class="tape" id="posts-title">Written by {{ $n }}</h2>
+        <div class="sheet">
+          <ul class="rows rows--nothumb">
+            {{- range first 6 .ByDate.Reverse }}{{ partial "row.html" (dict "page" . "thumb" false) }}{{ end }}
+          </ul>
+        </div>
+      </section>
+      {{- end }}
+    </div>
+  </article>
+{{ end }}

@@ -1,0 +1,47 @@
+{{- with site.Params.review_banner }}
+<aside class="review" aria-label="Preview notice"><p class="wrap">{{ . }}</p></aside>
+{{- end }}
+<header class="masthead">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__logo" href="{{ partial "u.html" "/" }}">
+        {{ partial "logo.html" (dict "lazy" false) }}
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <div class="nav__panel" id="nav-menu">
+        <ul class="nav__list">
+          {{- $here := strings.TrimSuffix "/" (partial "u.html" .RelPermalink) }}
+          {{- range site.Menus.main }}
+            {{- if .HasChildren }}
+              {{- $in := false }}
+              {{- range .Children }}{{ if eq (strings.TrimSuffix "/" (partial "u.html" .URL)) $here }}{{ $in = true }}{{ end }}{{ end }}
+              <li class="nav__group">
+                {{- $gid := printf "nav-%s" (.Name | urlize) }}
+                <button class="nav__link{{ if $in }} is-here{{ end }}" type="button" aria-expanded="false" aria-controls="{{ $gid }}">{{ partial "sc.html" .Name }}</button>
+                <p class="nav__label" id="{{ $gid }}-label">{{ partial "sc.html" .Name }}</p>
+                <ul class="nav__sub" id="{{ $gid }}" aria-labelledby="{{ $gid }}-label">
+                  {{- range .Children }}
+                    {{- $u := partial "u.html" .URL }}
+                    <li><a href="{{ $u }}"{{ if eq (strings.TrimSuffix "/" $u) $here }} aria-current="page"{{ end }}>{{ partial "sc.html" .Name }}</a></li>
+                  {{- end }}
+                </ul>
+              </li>
+            {{- else }}
+              {{- $u := partial "u.html" .URL }}
+              {{- $b := strings.TrimSuffix "/" $u }}
+              <li><a class="nav__link{{ if and $b (ne $b $here) (hasPrefix $here (print $b "/")) }} is-here{{ end }}" href="{{ $u }}"{{ if eq $b $here }} aria-current="page"{{ end }}>{{ partial "sc.html" .Name }}</a></li>
+            {{- end }}
+          {{- end }}
+        </ul>
+        <div class="nav__tools">
+          {{- with site.Params.navigation_button }}{{ if .enable }}
+          <a class="btn btn--small" href="{{ partial "u.html" .link }}">{{ partial "sc.html" .label }}</a>
+          {{- end }}{{ end }}
+          {{- if site.Params.theme_switcher }}
+          <button class="mode" type="button" data-mode-toggle><span class="vh">Switch to </span><span class="mode__to-dark">{{ site.Data.sheet.mode.to_dark }}</span><span class="mode__to-light">{{ site.Data.sheet.mode.to_light }}</span><span class="vh"> mode</span></button>
+          {{- end }}
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

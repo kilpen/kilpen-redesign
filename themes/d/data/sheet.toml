@@ -1,0 +1,52 @@
+# Words the Survey theme sets itself, rather than taking from a content file.
+# Everything a visitor reads that is not in content/ or config/ is here, so it can be edited in one place.
+
+[home]
+# The four facts under the hero. They come from the About page and the previous site.
+facts = ["Veteran-founded", "Family-owned since 2016", "Nonprofit and mission-driven focus", "Confidentiality first"]
+services_title = "Technology services built around your mission"
+hero_alt = "Four people in aloha shirts working on laptops at a round table on a lanai, the ocean behind them"
+hero_caption = "At work on the lanai."
+it_ops_alt = "A man in an aloha shirt at a desk with two monitors showing a ticket list and a grid of status lights"
+
+[truck]
+alt = "Christopher F. and Elmer standing with Koa the Rottweiler in front of the KilPen Cybertruck, the Koʻolau mountains behind them"
+caption = "Christopher F., Elmer and Koa below the Koʻolau."
+
+[service_alts]
+"/it-ops" = "A man in an aloha shirt at a desk with two monitors showing a ticket list and a grid of status lights"
+"/technology-consulting" = "Two people talking across a table with a tablet and a notebook between them"
+"/bespoke-services" = "A man working at a keyboard by lamplight in a server room"
+
+[station]
+place = "Honolulu, Oʻahu"
+position = "21°18′N 157°51′W"
+timezone = "Hawaiʻi Standard Time, UTC−10, no daylight saving"
+
+[[about.pointers]]
+title = "Meet the team"
+link = "/authors"
+[[about.pointers]]
+title = "Start a conversation"
+link = "/contact"
+
+[[contact.pointers]]
+title = "Book an appointment"
+link = "/booking"
+
+[people]
+partners_title = "Trusted collaborators"
+
+[footer]
+more = "Also"
+scale_note = "Open water from Honolulu to California."
+relief_note = "Relief drawn for this site, after the Koʻolau. Not for navigation."
+
+[notfound]
+title = "Unsurveyed"
+text = "This address isn't on the sheet. The page may have moved, or the link that brought you here is out of date."
+limit = "Limit of survey"
+
+[mode]
+to_dark = "Dark"
+to_light = "Light"

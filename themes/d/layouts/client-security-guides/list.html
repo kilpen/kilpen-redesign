@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "sheet-head.html" (dict "page" .) }}
+<div class="wrap sheet">
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <ol class="gazetteer gazetteer--guides">
+    {{- range .Paginator.Pages }}{{ partial "entry.html" (dict "page" . "date" false "h" 2) }}{{ end }}
+  </ol>
+  {{ partial "pagination.html" . }}
+</div>
+{{ end }}

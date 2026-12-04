@@ -1,0 +1,103 @@
+{{ define "main" }}
+  {{- $img := .Params.image | default "" }}
+  {{- $placeholder := or (not $img) (strings.Contains $img "avatar") }}
+  {{- $posts := where (where site.RegularPages "Section" "in" (slice "blog" "client-security-guides")) "Params.author" .Title }}
+  <article class="letter letter--person wrap">
+    <div class="desk desk--left">
+      <aside class="desk__side desk__side--first" aria-label="{{ .Title }} at a glance">
+        {{- if not $placeholder }}
+        <div class="bio__stamp">
+          <span class="stamp stamp--portrait stamp--bio"><span class="stamp__paper">
+            {{ partial "img.html" (dict "src" $img "alt" (printf "Portrait of %s" .Title) "widths" (slice 330) "sizes" "20rem" "eager" true) }}
+            <span class="stamp__legend"><span>{{ .Title }}</span><span>KilPen</span></span>
+          </span></span>
+        </div>
+        {{- end }}
+        <div class="sheet chit">
+          {{- with .Params.email }}<p class="typed"><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+          {{- with .Params.social }}
+          <ul class="icons">
+            {{- range . }}
+            <li><a href="{{ .link }}" rel="noopener nofollow" aria-label="{{ $.Title }} on {{ .name | title }}">{{ partial "social-icon.html" .name }}</a></li>
+            {{- end }}
+          </ul>
+          {{- end }}
+          {{- with .Params.secure_contact }}<p><a class="more" href="#secure-contact">Secure contact</a></p>{{ end }}
+          <p><a href="{{ partial "dir.html" "/authors" }}">The whole team</a></p>
+        </div>
+      </aside>
+      <div class="desk__main">
+        <div class="sheet intro">
+          {{ partial "opener.html" (dict "page" . "lead" .Params.description) }}
+          {{- if gt (len (.Plain | strings.TrimSpace)) 80 }}
+          <div class="intro__bio">{{ .Content }}</div>
+          {{- end }}
+          {{- $tags := slice }}{{ $seen := slice }}{{ range $posts }}{{ range (.GetTerms "tags") }}{{ if not (in $seen .RelPermalink) }}{{ $seen = $seen | append .RelPermalink }}{{ $tags = $tags | append . }}{{ end }}{{ end }}{{ end }}
+          {{- with $tags }}
+          <p class="writes typed"><span>Writes about</span> <span class="writes__tags">{{ range first 14 . }}<a href="{{ partial "u.html" .RelPermalink }}">{{ .Data.Term | default .Title }}</a> {{ end }}</span></p>
+          {{- end }}
+          {{- with $posts }}
+          <section class="byline" aria-labelledby="byline-title">
+            <h2 id="byline-title">Written by {{ $.Title }}</h2>
+            <ol class="mailbag mailbag--tight">
+              {{- range first 6 . }}
+              {{ partial "entry.html" (dict "page" . "pics" false "level" 3) }}
+              {{- end }}
+            </ol>
+          </section>
+          {{- end }}
+        </div>
+        {{- with .Params.secure_contact }}
+        <section class="secure" id="secure-contact" aria-labelledby="secure-title">
+          <header class="secure__head">
+            <p class="secure__flag" aria-hidden="true">Private</p>
+            <h2 id="secure-title">Secure contact</h2>
+            <p>For sensitive matters, reach {{ $.Title }} over an encrypted channel.</p>
+          </header>
+          <dl class="secure__list">
+            {{- with .pgp }}
+            <div class="secure__row">
+              <dt>PGP public key</dt>
+              <dd>
+                <a href="{{ partial "u.html" .key }}" download>Download the key (.asc)</a>
+                <code class="secure__id">{{ .fingerprint }}</code>
+              </dd>
+            </div>
+            {{- end }}
+            {{- with .flowcrypt }}
+            <div class="secure__row">
+              <dt>Send files securely</dt>
+              <dd><a href="{{ . }}" rel="noopener">FlowCrypt secure drop</a></dd>
+            </div>
+            {{- end }}
+            {{- with .simplex }}
+            <div class="secure__row">
+              <dt>SimpleX</dt>
+              <dd>
+                <a href="{{ .link }}" rel="noopener nofollow">Connect on SimpleX</a>
+                {{- with .qr }}<a class="secure__qr" href="{{ partial "u.html" . }}"><img src="{{ partial "u.html" . }}" alt="SimpleX contact QR code" width="160" height="160" loading="lazy" /></a>{{ end }}
+              </dd>
+            </div>
+            {{- end }}
+            {{- with .telegram }}
+            <div class="secure__row">
+              <dt>Telegram</dt>
+              <dd>
+                <a href="{{ .link }}" rel="noopener nofollow">@{{ .handle }}</a>
+                {{- with .qr }}<a class="secure__qr" href="{{ partial "u.html" . }}"><img src="{{ partial "u.html" . }}" alt="Telegram @{{ $.Params.secure_contact.telegram.handle }} QR code" width="160" height="185" loading="lazy" /></a>{{ end }}
+              </dd>
+            </div>
+            {{- end }}
+            {{- with .session }}
+            <div class="secure__row" id="session">
+              <dt>Session ID</dt>
+              <dd><code class="secure__id">{{ . }}</code></dd>
+            </div>
+            {{- end }}
+          </dl>
+        </section>
+        {{- end }}
+      </div>
+    </div>
+  </article>
+{{ end }}

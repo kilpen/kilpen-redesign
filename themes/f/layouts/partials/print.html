@@ -1,0 +1,2 @@
+{{- /* A photographic print with a white border (not a stamp: stamps are for faces). dict: src, alt, ratio, widths, sizes, class, eager, anchor */ -}}
+<span class="print{{ with .class }} {{ . }}{{ end }}">{{ partial "img.html" (dict "src" .src "alt" .alt "ratio" .ratio "widths" .widths "sizes" .sizes "eager" .eager "anchor" .anchor) }}</span>

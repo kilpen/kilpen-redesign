@@ -1,0 +1,37 @@
+{{- /* A dated letter: blog posts and security guides. */ -}}
+{{- $a := false }}{{ with .Params.author }}{{ $a = index (where (where site.RegularPages "Section" "authors") "Title" .) 0 }}{{ end }}
+<article class="letter letter--post wrap">
+  <div class="desk">
+    <div class="sheet desk__main">
+      {{ partial "opener.html" (dict "page" .) }}
+      <div class="post__meta">{{ partial "entry-meta.html" . }}</div>
+      <div class="prose prose--post">
+        {{- with .Params.image }}
+        <figure class="letter__art">
+          {{ partial "img.html" (dict "src" . "alt" "" "widths" (slice 640 960 1400) "sizes" "(min-width: 62rem) 46rem, 92vw" "eager" true) }}
+        </figure>
+        {{- end }}
+        {{ .Content }}
+      </div>
+      <nav class="turn" aria-label="More in {{ .Parent.Title }}">
+        {{- with .NextInSection }}<a href="{{ partial "u.html" .RelPermalink }}" rel="next"><span class="typed">Newer</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+        {{- with .PrevInSection }}<a href="{{ partial "u.html" .RelPermalink }}" rel="prev"><span class="typed">Older</span>{{ .Title }}</a>{{ end }}
+      </nav>
+    </div>
+    <aside class="desk__side desk__side--first" aria-label="About this article">
+      <div class="sheet chit chit--slip">
+        {{- with $a }}{{ $img := .Params.image | default "" }}{{ if and $img (not (strings.Contains $img "avatar")) }}
+        <a class="slip__stamp" href="{{ partial "u.html" .RelPermalink }}" tabindex="-1" aria-hidden="true"><span class="stamp stamp--portrait stamp--s"><span class="stamp__paper">{{ partial "img.html" (dict "src" $img "alt" "" "widths" (slice 330) "sizes" "9rem") }}</span></span></a>
+        {{- end }}{{ end }}
+        <dl class="slip typed">
+          {{- with .Params.author }}<div><dt>From</dt><dd>{{ with $a }}<a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ . }}{{ end }}</dd></div>{{ end }}
+          {{- if not .Date.IsZero }}<div><dt>Sent</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></dd></div>{{ end }}
+          {{- with (.GetTerms "categories") }}<div><dt>Filed under</dt><dd>{{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a>{{ end }}</dd></div>{{ end }}
+          <div><dt>Reading time</dt><dd>{{ .ReadingTime }} min</dd></div>
+          {{- with (.GetTerms "tags") }}<div><dt>Tagged</dt><dd class="slip__tags">{{ range . }}<a href="{{ partial "u.html" .RelPermalink }}">{{ .Data.Term | default .Title }}</a> {{ end }}</dd></div>{{ end }}
+        </dl>
+      </div>
+    </aside>
+  </div>
+</article>
+{{ partial "reply.html" . }}

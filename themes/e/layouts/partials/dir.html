@@ -1,0 +1,4 @@
+{{- /* Like u.html but guarantees a trailing slash (for menu URLs such as "/blog"). */ -}}
+{{- $u := partial "u.html" . -}}
+{{- if and (hasPrefix $u "/") (not (findRE `\.[a-z0-9]+$` $u)) }}{{ $u = printf "%s/" (strings.TrimSuffix "/" $u) }}{{ end -}}
+{{- return $u -}}

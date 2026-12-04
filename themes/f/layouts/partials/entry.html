@@ -1,0 +1,17 @@
+{{- /* One item in the mailbag. dict: page, pics (bool), level (heading level, default 2) */ -}}
+{{- $p := .page -}}
+<li class="entry{{ if and .pics $p.Params.image }} entry--pic{{ end }}">
+  <div class="entry__date">
+    {{- if not $p.Date.IsZero }}{{ partial "postmark.html" (dict "l1" ($p.Date.Format "Jan 2" | upper) "l2" ($p.Date.Format "2006")) }}{{ end }}
+  </div>
+  <div class="entry__body">
+    <h{{ .level | default 2 }} class="entry__title"><a href="{{ partial "u.html" $p.RelPermalink }}">{{ $p.Title }}</a></h{{ .level | default 2 }}>
+    <p class="entry__sum">{{ $p.Params.description | default $p.Summary | plainify | truncate 190 }}</p>
+    {{ partial "entry-meta.html" $p }}
+  </div>
+  {{- if .pics }}{{ with $p.Params.image }}
+  <a class="entry__pic" href="{{ partial "u.html" $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{ partial "print.html" (dict "src" . "alt" "" "ratio" 0.6667 "widths" (slice 240 480) "sizes" "13rem" "class" "print--s") }}
+  </a>
+  {{- end }}{{ end }}
+</li>

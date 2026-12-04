@@ -1,0 +1,8 @@
+{{- /* A postage-stamp frame around a photo. dict: src, alt, ratio, widths, sizes, class, eager, anchor,
+       legend (text printed inside the stamp under the picture), value (small right-hand legend). */ -}}
+<span class="stamp{{ with .class }} {{ . }}{{ end }}">
+  <span class="stamp__paper">
+    {{- partial "img.html" (dict "src" .src "alt" .alt "ratio" .ratio "widths" .widths "sizes" .sizes "eager" .eager "anchor" .anchor) -}}
+    {{- with .legend }}<span class="stamp__legend"><span>{{ . }}</span>{{ with $.value }}<span>{{ . }}</span>{{ end }}</span>{{ end -}}
+  </span>
+</span>

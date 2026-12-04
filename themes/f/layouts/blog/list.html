@@ -1,0 +1,28 @@
+{{ define "main" }}
+  {{- $pages := .Paginator.Pages }}
+  {{- $lead := false }}{{ if eq .Paginator.PageNumber 1 }}{{ $lead = index $pages 0 }}{{ $pages = after 1 $pages }}{{ end }}
+  <section class="letter letter--list wrap">
+    {{ partial "opener.html" (dict "page" . "lead" .Params.description) }}
+    {{- with $lead }}
+    <article class="sheet lead">
+      {{- with .Params.image }}
+      <a class="lead__pic" href="{{ partial "u.html" $lead.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "img.html" (dict "src" . "alt" "" "ratio" 0.6667 "widths" (slice 640 960 1400) "sizes" "(min-width: 62rem) 44rem, 92vw" "eager" true) }}</a>
+      {{- end }}
+      <div class="lead__text">
+        <p class="typed lead__flag">Latest</p>
+        <h2 class="lead__title"><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></h2>
+        <p class="entry__sum">{{ .Params.description | default .Summary | plainify }}</p>
+        {{ partial "entry-meta.html" . }}
+      </div>
+    </article>
+    {{- end }}
+    <div class="sheet">
+      <ol class="mailbag">
+        {{- range $pages }}
+        {{ partial "entry.html" (dict "page" . "pics" true) }}
+        {{- end }}
+      </ol>
+      {{ partial "pagination.html" . }}
+    </div>
+  </section>
+{{ end }}

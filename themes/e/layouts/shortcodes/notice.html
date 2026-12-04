@@ -1,0 +1,6 @@
+{{- $type := .Get 0 | default "note" -}}
+{{- $labels := dict "note" "Note" "info" "Good to know" "tip" "Tip" "warning" "Check this" -}}
+<aside class="notice notice--{{ $type }}">
+  <p class="notice__label"><span class="{{ if eq $type "warning" }}label label--hivis{{ else }}tape tape--sm{{ end }}">{{ index $labels $type | default "Note" }}</span></p>
+  <div class="notice__body">{{ .Inner | markdownify }}</div>
+</aside>

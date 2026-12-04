@@ -1,0 +1,133 @@
+{{ define "main" }}
+  {{- with .Params.banner }}
+  {{- $alt := "Four of the KilPen team in aloha shirts working on laptops around a wooden table on a lanai, with palms and the ocean behind them" }}
+  {{- $src := resources.Get (strings.TrimPrefix "/" .image) }}
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__stage">
+      <picture class="hero__photo">
+        {{- with $src }}
+        {{- $m := .Fill "720x940 webp q80 Bottom" }}
+        {{- $d1 := .Fill "960x480 webp q80 Bottom" }}{{ $d2 := .Fill "1248x624 webp q82 Bottom" }}
+        <source media="(max-width: 47.49rem)" srcset="{{ partial "u.html" $m.RelPermalink }}" width="{{ $m.Width }}" height="{{ $m.Height }}" />
+        <img src="{{ partial "u.html" $d2.RelPermalink }}" srcset="{{ partial "u.html" $d1.RelPermalink }} 960w, {{ partial "u.html" $d2.RelPermalink }} 1248w" sizes="96vw" width="{{ $d2.Width }}" height="{{ $d2.Height }}" alt="{{ $alt }}" fetchpriority="high" />
+        {{- end }}
+      </picture>
+      <h1 class="hero__title" id="hero-title">
+        {{- $w := split .title " " -}}
+        {{- if ge (len $w) 3 }}
+        <span class="tape tape--xl">{{ index $w 0 }}</span> <span class="tape tape--xl">{{ index $w 1 }}</span> <span class="tape tape--xl">{{ delimit (after 2 $w) " " }}</span>
+        {{- else }}
+        <span class="tape tape--xl">{{ .title }}</span>
+        {{- end }}
+      </h1>
+    </div>
+    <div class="wrap hero__below">
+      <div class="hero__body">
+        <p class="hero__lead">{{ .content | markdownify }}</p>
+        <p class="actions">
+          <a class="tape tape--btn" href="{{ partial "u.html" "booking/" }}">Book a consultation</a>
+          <a class="more" href="#services">Explore our services</a>
+        </p>
+      </div>
+      {{ partial "tag.html" (dict "ref" "KP-0001" "class" "hero__tag" "label" "About the firm" "rows" (slice (dict "k" "Location" "v" "Honolulu, Oʻahu") (dict "k" "In service since" "v" "2016"))) }}
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="band" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 class="tape" id="services-title">What we do</h2>
+        <p class="band__lead">Technology services built around your mission: enterprise-quality solutions at nonprofit-friendly terms, tailored to your needs, timeline and budget.</p>
+      </div>
+      <div class="sheet sheet--services">
+        <p class="sheet__cols" aria-hidden="true"><span>Ref</span><span>Service</span><span>What it is</span><span>Included</span></p>
+        {{- range $i, $f := .Params.features }}
+        <article class="svc">
+          <p class="svc__ref"><span class="sr">Reference </span>SVC-{{ printf "%02d" (add $i 1) }}</p>
+          <a class="svc__photo" href="{{ partial "dir.html" $f.button.link }}" tabindex="-1" aria-hidden="true">
+            {{ partial "img.html" (dict "src" $f.image "alt" "" "widths" (slice 320 640) "ratio" 0.75 "sizes" "(min-width: 1000px) 300px, 34vw") }}
+          </a>
+          <div class="svc__what">
+            <h3 class="svc__title"><a href="{{ partial "dir.html" $f.button.link }}">{{ $f.title }}</a></h3>
+            <p>{{ $f.content | markdownify }}</p>
+            {{- if $f.button.enable }}
+            <p><a class="more" href="{{ partial "dir.html" $f.button.link }}">{{ $f.button.label }}<span class="sr"> about {{ $f.title }}</span></a></p>
+            {{- end }}
+          </div>
+          <details class="svc__inc" open>
+            <summary>What&rsquo;s included<span class="sr"> in {{ $f.title }}</span></summary>
+            <ul class="lines">
+              {{- range $f.bulletpoints }}
+              <li>{{ . | markdownify }}</li>
+              {{- end }}
+            </ul>
+          </details>
+        </article>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+
+  {{- with site.GetPage "sections/testimonial" }}{{ if .Params.enable }}
+  <section class="band band--said" aria-labelledby="said-title">
+    <div class="wrap said">
+      <div class="said__head">
+        <h2 class="tape" id="said-title">{{ .Params.title }}</h2>
+        <p>{{ .Params.description | markdownify }}</p>
+      </div>
+      <div class="said__quotes">
+        {{- range .Params.testimonials }}
+        <figure class="quote">
+          <blockquote><p>{{ .content | markdownify }}</p></blockquote>
+          <figcaption>{{ .name }}, {{ .designation }}</figcaption>
+        </figure>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}{{ end }}
+
+  {{- $posts := first 4 (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+  {{- with $posts }}
+  <section class="band" aria-labelledby="kb-title">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 class="tape" id="kb-title">{{ with site.GetPage "blog" }}{{ .Title }}{{ end }}</h2>
+        <p class="band__lead">{{ with site.GetPage "blog" }}{{ .Params.description }}{{ end }}</p>
+      </div>
+      <div class="sheet">
+        <p class="sheet__cols sheet__cols--rows" aria-hidden="true"><span>Ref</span><span></span><span>Entry</span><span>Logged</span></p>
+        <ul class="rows">
+          {{- range . }}{{ partial "row.html" (dict "page" . "thumb" true) }}{{ end }}
+        </ul>
+        <p class="sheet__foot"><a class="more" href="{{ partial "u.html" "blog/" }}">All entries</a></p>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with site.GetPage "sections/call-to-action" }}{{ if .Params.enable }}
+  <section class="band band--close" aria-labelledby="cta-title">
+    <figure class="close__photo">
+      {{ partial "img.html" (dict "src" .Params.image "alt" "Christopher F. and Elmer with Koa the Rottweiler beside the KilPen Cybertruck, the Koʻolau mountains behind them" "widths" (slice 640) "sizes" "100vw") }}
+    </figure>
+    <div class="wrap close__order">
+      <div>
+        <h2 class="close__title" id="cta-title">{{ .Params.title }}</h2>
+        <p class="close__text">{{ .Params.description | markdownify }}</p>
+      </div>
+      <div class="sheet">
+        <p class="sheet__cols sheet__cols--order" aria-hidden="true"><span>Line</span><span>What you need</span><span>Where to go</span></p>
+        <ol class="order">
+          {{- if .Params.button.enable }}
+          <li><span class="order__no" aria-hidden="true">01</span><span class="order__what">A question, or a project to talk through</span><a class="more" href="{{ partial "dir.html" .Params.button.link }}">{{ .Params.button.label }}</a></li>
+          {{- end }}
+          <li><span class="order__no" aria-hidden="true">02</span><span class="order__what">A time on the calendar</span><a class="more" href="{{ partial "u.html" "booking/" }}">Book a consultation</a></li>
+          <li><span class="order__no" aria-hidden="true">03</span><span class="order__what">Something sensitive</span><a class="more" href="{{ partial "u.html" "authors/chris/" }}#secure-contact">Use secure contact</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  {{- end }}{{ end }}
+{{ end }}

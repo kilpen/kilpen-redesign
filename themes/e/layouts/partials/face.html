@@ -1,0 +1,10 @@
+{{- /* Square portrait in a label frame. The source files are 330px circles, so each is cropped to a square inside
+       the circle, set so both principals share an eye line and scale. dict: page, alt, eager */ -}}
+{{- $crops := dict "chris" (dict "w" 165.0 "x" -30.0 "y" -21.0) "elmer" (dict "w" 166.8 "x" -35.2 "y" -31.6) -}}
+{{- $c := index $crops .page.File.ContentBaseName | default (dict "w" 141.4 "x" -20.7 "y" -20.7) -}}
+{{- with .page.Params.image -}}
+{{- $res := resources.Get (strings.TrimPrefix "/" .) -}}
+{{- with $res -}}
+<span class="face"><img src="{{ partial "u.html" .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.alt }}" style="width:{{ $c.w }}%;margin-left:{{ $c.x }}%;margin-top:{{ $c.y }}%" {{ if not $.eager }}loading="lazy" decoding="async"{{ end }} /></span>
+{{- end -}}
+{{- end -}}

@@ -1,0 +1,29 @@
+{{ define "main" }}
+  <article class="letter letter--plate wrap">
+    {{- with .Params.image }}
+    <figure class="plate plate--tall">{{ partial "img.html" (dict "src" . "alt" "Christopher, Elmer and Koa the Rottweiler beside the KilPen truck, under the Koʻolau mountains" "ratio" 0.68 "anchor" "Bottom" "widths" (slice 640 1024) "sizes" "(min-width: 80rem) 78rem, 94vw" "eager" true) }}</figure>
+    {{- end }}
+    <div class="desk">
+      <div class="sheet desk__main">
+        <p class="letterhead typed"><span>KilPen Technical Services</span><span>Honolulu, Hawaii</span></p>
+        {{ partial "opener.html" (dict "page" . "lead" .Params.description) }}
+        <div class="prose">
+          {{ .Content }}
+          {{ partial "signoff.html" . }}
+        </div>
+      </div>
+      <aside class="desk__side" aria-label="Next steps">
+        <div class="sheet chit">
+          <h2 class="chit__title">Meet the team</h2>
+          <p>Get to know the people who make IT with Aloha happen.</p>
+          <p><a class="more" href="{{ partial "dir.html" "/authors" }}">The People</a></p>
+        </div>
+        <div class="sheet chit">
+          <h2 class="chit__title">Start a conversation</h2>
+          <p>Tell us about your mission and your technology challenges.</p>
+          <p><a class="more" href="{{ partial "dir.html" "/contact" }}">Contact us</a></p>
+        </div>
+      </aside>
+    </div>
+  </article>
+{{ end }}

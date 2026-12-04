@@ -1,0 +1,10 @@
+{{- /* Class-based Chroma so code follows the theme's tokens (the site config asks for inline monokai). */ -}}
+{{- $lang := .Type -}}
+<div class="code">
+  {{- with $lang }}<p class="code__lang"><span class="label">{{ . }}</span></p>{{ end }}
+  {{- if $lang }}
+    {{- transform.Highlight .Inner $lang (merge .Options (dict "noClasses" false)) }}
+  {{- else }}
+    <pre tabindex="0"><code>{{ .Inner }}</code></pre>
+  {{- end }}
+</div>

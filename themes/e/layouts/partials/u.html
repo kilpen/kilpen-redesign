@@ -1,0 +1,14 @@
+{{- /* URL helper for the /e/ sub-path. With relativeURLs = true, relURL and .RelPermalink already contain the
+       base path and Hugo's relativiser then doubles it. This strips the base path and returns a root-relative
+       URL ("/blog/") that Hugo rewrites to a correct relative link. External URLs, anchors and mailto: pass through. */ -}}
+{{- $u := . | default "" -}}
+{{- $out := $u -}}
+{{- if and $u (not (findRE `^([a-z][a-z0-9+.-]*:|#|//)` $u)) -}}
+  {{- $base := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+  {{- if not (hasPrefix $u "/") }}{{ $u = printf "/%s" $u }}{{ end -}}
+  {{- if and $base (or (eq $u $base) (hasPrefix $u (printf "%s/" $base))) }}{{ $u = strings.TrimPrefix $base $u }}{{ end -}}
+  {{- $out = $u | default "/" -}}
+  {{- /* The 404 page is served at any depth, so relative links cannot work there: make them absolute. */ -}}
+  {{- if eq page.Kind "404" }}{{ $out = printf "%s%s" (strings.TrimSuffix "/" site.BaseURL) $out }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

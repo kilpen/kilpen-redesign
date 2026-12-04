@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ partial "sheet-head.html" (dict "page" .) }}
+<div class="wrap sheet">
+  {{- $pages := .Paginator.Pages }}
+  {{- if and (eq .Paginator.PageNumber 1) $pages }}
+  {{- $lead := index $pages 0 }}
+  {{- $pages = after 1 $pages }}
+  <article class="lead">
+    {{- with $lead.Params.image }}
+    <a class="photo lead__photo" href="{{ partial "u.html" $lead.RelPermalink }}" tabindex="-1" aria-hidden="true">
+      {{ partial "img.html" (dict "src" . "ratio" 0.6 "alt" "" "widths" (slice 480 800 1200) "sizes" "(min-width: 62rem) 600px, 100vw" "eager" true) }}
+    </a>
+    {{- end }}
+    <div class="lead__text">
+      <p class="lead__when"><time datetime="{{ $lead.Date.Format "2006-01-02" }}">{{ $lead.Date.Format "2 January 2006" }}</time>, {{ $lead.ReadingTime }} min read</p>
+      <h2><a href="{{ partial "u.html" $lead.RelPermalink }}">{{ $lead.Title }}</a></h2>
+      {{- with $lead.Params.description }}<p>{{ . }}</p>{{ end }}
+    </div>
+  </article>
+  {{- end }}
+  <ol class="gazetteer">
+    {{- range $pages }}{{ partial "entry.html" (dict "page" . "date" true) }}{{ end }}
+  </ol>
+  {{ partial "pagination.html" . }}
+</div>
+{{ end }}

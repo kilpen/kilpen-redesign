@@ -1,0 +1,13 @@
+{{- /* Structural reference code for a page: its position in its own list. Decorative, never a statistic. */ -}}
+{{- $p := . -}}{{- $ref := "" -}}
+{{- if eq $p.Section "blog" -}}
+  {{- range $i, $e := (where site.RegularPages "Section" "blog").ByDate }}{{ if eq $e $p }}{{ $ref = printf "KB-%03d" (add $i 1) }}{{ end }}{{ end -}}
+{{- else if eq $p.Section "client-security-guides" -}}
+  {{- range $i, $e := (where site.RegularPages "Section" "client-security-guides").ByTitle }}{{ if eq $e $p }}{{ $ref = printf "SG-%02d" (add $i 1) }}{{ end }}{{ end -}}
+{{- else if eq $p.Section "authors" -}}
+  {{- range $i, $e := (where site.RegularPages "Section" "authors").ByWeight }}{{ if eq $e $p }}{{ $ref = printf "KP-P%02d" (add $i 1) }}{{ end }}{{ end -}}
+{{- else -}}
+  {{- $svc := dict "it-ops" "SVC-01" "technology-consulting" "SVC-02" "bespoke-services" "SVC-03" -}}
+  {{- with $p.File }}{{ $ref = index $svc .ContentBaseName | default "" }}{{ end -}}
+{{- end -}}
+{{- return $ref -}}

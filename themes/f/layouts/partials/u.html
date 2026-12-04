@@ -1,0 +1,12 @@
+{{- /* Site URL helper. Returns a root-relative path WITHOUT the baseURL sub-path, so that Hugo's relativeURLs
+       pass turns it into a truly relative link that works under /f/. relURL and .RelPermalink already contain
+       "/f/" and would be doubled. External URLs, anchors and mailto: pass through untouched. */ -}}
+{{- $u := . | default "" -}}
+{{- $out := $u -}}
+{{- if and $u (not (findRE `^([a-z][a-z0-9+.-]*:|#|//)` $u)) -}}
+  {{- $base := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+  {{- if not (hasPrefix $u "/") }}{{ $u = printf "/%s" $u }}{{ end -}}
+  {{- if and $base (or (eq $u $base) (hasPrefix $u (printf "%s/" $base))) }}{{ $u = strings.TrimPrefix $base $u }}{{ end -}}
+  {{- $out = $u | default "/" -}}
+{{- end -}}
+{{- return $out -}}

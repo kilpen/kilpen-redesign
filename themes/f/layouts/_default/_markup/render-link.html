@@ -1,0 +1,4 @@
+{{- $d := .Destination -}}
+{{- if and (hasPrefix $d "/") (not (hasPrefix $d "//")) }}{{ $d = partial "u.html" $d }}{{ end -}}
+<a href="{{ $d | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if findRE `^https?://` $d }} rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

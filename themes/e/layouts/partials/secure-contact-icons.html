@@ -1,0 +1,9 @@
+{{- /* Row of secure-contact channels for a person, as printed labels (names, not pictograms). dict: page, sc */ -}}
+{{- $sc := .sc -}}{{- $page := .page -}}{{- $n := partial "name.html" $page.Title -}}
+<ul class="chips" aria-label="Secure contact for {{ $n }}">
+  {{- with $sc.pgp }}<li><a class="label" href="{{ partial "u.html" .key }}" download title="Download the PGP public key">PGP key</a></li>{{ end }}
+  {{- with $sc.flowcrypt }}<li><a class="label" href="{{ . }}" rel="noopener" title="Send files securely with FlowCrypt">FlowCrypt</a></li>{{ end }}
+  {{- with $sc.simplex }}<li><a class="label" href="{{ .link }}" rel="noopener nofollow" title="Connect on SimpleX">SimpleX</a></li>{{ end }}
+  {{- with $sc.telegram }}<li><a class="label" href="{{ .link }}" rel="noopener nofollow" title="Telegram @{{ .handle }}">Telegram</a></li>{{ end }}
+  {{- with $sc.session }}<li><a class="label" href="{{ partial "u.html" $page.RelPermalink }}#session" title="Session ID">Session</a></li>{{ end }}
+</ul>

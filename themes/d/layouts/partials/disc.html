@@ -1,0 +1,10 @@
+{{- /* Portrait in a survey disc. dict: page, size (css px). Placeholder avatars are not shown: the disc carries a station mark instead. */ -}}
+{{- $p := .page -}}{{- $size := .size | default 200 -}}
+{{- $img := $p.Params.image | default "" -}}
+<div class="disc{{ if or (not $img) (in $img "avatar") }} disc--empty{{ end }}" style="--d: {{ $size }}px">
+  {{- if and $img (not (in $img "avatar")) }}
+  {{ partial "img.html" (dict "src" $img "alt" (printf "Portrait of %s" $p.Title) "ratio" 1.0 "widths" (slice $size (mul $size 2)) "sizes" (printf "%dpx" $size)) }}
+  {{- else }}
+  {{ partial "station.html" . }}
+  {{- end }}
+</div>

@@ -1,0 +1,24 @@
+{{- /* A person as a postage stamp. dict: page */ -}}
+{{- $p := .page -}}
+<li class="person">
+  <a class="person__stamp" href="{{ partial "u.html" $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <span class="stamp stamp--portrait"><span class="stamp__paper">
+      {{ partial "img.html" (dict "src" $p.Params.image "alt" "" "widths" (slice 330) "sizes" "20rem") }}
+      <span class="stamp__legend"><span>{{ $p.Title }}</span><span>KilPen</span></span>
+    </span></span>
+  </a>
+  <div class="person__text">
+    <h3><a href="{{ partial "u.html" $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    <p class="person__role">{{ $p.Params.description }}</p>
+    {{- with $p.Params.secure_contact }}
+    {{ partial "secure-contact-icons.html" (dict "page" $p "sc" .) }}
+    {{- end }}
+    {{- with $p.Params.social }}
+    <ul class="icons">
+      {{- range . }}
+      <li><a href="{{ .link }}" rel="noopener nofollow" aria-label="{{ $p.Title }} on {{ .name | title }}">{{ partial "social-icon.html" .name }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</li>

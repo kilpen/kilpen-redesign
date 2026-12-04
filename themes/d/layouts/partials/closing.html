@@ -1,0 +1,11 @@
+{{- /* Short closing note for interior pages; the home page has its own with the truck plate. */ -}}
+{{- with site.GetPage "sections/call-to-action" }}{{ if .Params.enable }}
+<aside class="closing" aria-label="Get in touch">
+  <div class="wrap closing__inner">
+    <h2>{{ partial "sc.html" .Params.title }}</h2>
+    {{- if .Params.button.enable }}
+    <a class="btn" href="{{ partial "u.html" .Params.button.link }}">{{ partial "sc.html" .Params.button.label }}</a>
+    {{- end }}
+  </div>
+</aside>
+{{- end }}{{ end }}

@@ -1,0 +1,25 @@
+{{- /* A person as a line in the people sheet. dict: page, big (bool) */ -}}
+{{- $p := .page -}}{{- $n := partial "name.html" $p.Title -}}
+<li class="person{{ if .big }} person--core{{ end }}">
+  {{- if not .big }}<span class="person__ref">{{ partial "ref.html" $p }}</span>{{ end }}
+  {{- if .big }}
+  <a class="person__face" href="{{ partial "u.html" $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{- partial "face.html" (dict "page" $p "alt" "") -}}
+  </a>
+  <p class="person__strip"><span class="tape tape--sm">{{ partial "ref.html" $p }}</span></p>
+  {{- end }}
+  <div class="person__main">
+    <h3 class="person__name"><a href="{{ partial "u.html" $p.RelPermalink }}">{{ $n }}</a></h3>
+    <p class="person__role">{{ $p.Params.description }}</p>
+    {{- if .big }}
+    <div class="person__reach">
+      {{- with $p.Params.secure_contact }}{{ partial "secure-contact-icons.html" (dict "page" $p "sc" .) }}{{ end }}
+      {{- with $p.Params.social }}
+      <ul class="marks" aria-label="{{ $n }} elsewhere">
+        {{- range . }}<li><a href="{{ .link }}" rel="noopener nofollow" aria-label="{{ $n }} on {{ .name | title }}" title="{{ .name | title }}">{{ partial "social-icon.html" .name }}</a></li>{{ end }}
+      </ul>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</li>

@@ -1,0 +1,39 @@
+{{- $here := strings.TrimSuffix "/" (partial "u.html" .RelPermalink) -}}
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  {{- with site.Params.review_banner }}
+  <p class="review"><span class="wrap">{{ . }}</span></p>
+  {{- end }}
+  <div class="wrap top__row">
+    <a class="top__logo" href="{{ partial "u.html" "/" }}" aria-label="KilPen Technical Services, home">
+      {{- $l := resources.Get "images/logo.png" }}{{ $d := resources.Get "images/logo-darkmode.png" }}
+      <img class="logo--light" src="{{ partial "u.html" $l.RelPermalink }}" alt="KilPen Technical Services" width="192" height="57" />
+      <img class="logo--dark" src="{{ partial "u.html" $d.RelPermalink }}" alt="KilPen Technical Services" width="192" height="57" />
+    </a>
+    <button class="top__menu label" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul class="nav__list">
+        {{- range site.Menus.main }}
+          {{- if .HasChildren }}
+            <li class="nav__group">
+              <button class="nav__link" type="button" aria-expanded="false">{{ .Name }}</button>
+              <ul class="nav__sub">
+                {{- range .Children }}
+                  {{- $u := partial "dir.html" .URL }}
+                  <li><a href="{{ $u }}"{{ if eq $here (strings.TrimSuffix "/" $u) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+                {{- end }}
+              </ul>
+            </li>
+          {{- else if and (ne .URL "/") (ne (strings.TrimSuffix "/" .URL) (strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path)) }}
+            {{- $u := partial "dir.html" .URL }}
+            <li><a class="nav__link" href="{{ $u }}"{{ if hasPrefix $here (strings.TrimSuffix "/" $u) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+        {{- end }}
+        {{- with site.Params.navigation_button }}{{ if .enable }}
+          <li class="nav__book"><a class="tape tape--btn tape--sm" href="{{ partial "dir.html" .link }}">{{ .label }}</a></li>
+        {{- end }}{{ end }}
+        <li class="nav__mode"><button class="nav__link" type="button" data-theme-toggle hidden>Dark</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>

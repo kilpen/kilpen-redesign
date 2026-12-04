@@ -1,0 +1,2 @@
+{{- $style := .Get "style" | default "solid" -}}
+<a class="btn{{ if eq $style "outline" }} btn--line{{ end }}" href="{{ partial "u.html" (.Get "link") }}"{{ with .Get "rel" }} rel="{{ . }}"{{ end }}>{{ .Get "label" }}</a>

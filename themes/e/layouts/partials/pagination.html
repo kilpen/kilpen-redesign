@@ -1,0 +1,14 @@
+{{- $p := .Paginator -}}
+{{- if gt $p.TotalPages 1 }}
+<nav class="pager" aria-label="Pagination">
+  <p class="pager__where">Sheet {{ $p.PageNumber }} of {{ $p.TotalPages }}</p>
+  <ul>
+    {{- if $p.HasPrev }}<li><a class="label" href="{{ partial "u.html" $p.Prev.URL }}" rel="prev">Previous sheet</a></li>{{ end }}
+    {{- range $p.Pagers }}
+      {{- if eq . $p }}<li><span class="tape tape--sm" aria-current="page"><span class="sr">Sheet </span>{{ .PageNumber }}</span></li>
+      {{- else }}<li><a class="label" href="{{ partial "u.html" .URL }}"><span class="sr">Sheet </span>{{ .PageNumber }}</a></li>{{ end }}
+    {{- end }}
+    {{- if $p.HasNext }}<li><a class="label" href="{{ partial "u.html" $p.Next.URL }}" rel="next">Next sheet</a></li>{{ end }}
+  </ul>
+</nav>
+{{- end }}

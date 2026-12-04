@@ -1,0 +1,54 @@
+{{- /* Footer: one decorative patch-panel strip, then the links in readable type, each with its port number. */ -}}
+{{- $ports := slice
+  (dict "n" "IT Operations" "u" "it-ops/")
+  (dict "n" "Technology Consulting" "u" "technology-consulting/")
+  (dict "n" "Bespoke Services" "u" "bespoke-services/")
+  (dict "n" "The company" "u" "about/")
+  (dict "n" "The people" "u" "authors/")
+  (dict "n" "Blog" "u" "blog/")
+  (dict "n" "Security guides" "u" "client-security-guides/")
+  (dict "n" "Contact" "u" "contact/")
+  (dict "n" "Book an appointment" "u" "booking/") -}}
+{{- range site.Menus.footer }}{{ $ports = $ports | append (dict "n" .Name "u" .URL) }}{{ end -}}
+<footer class="foot">
+  <div class="wrap">
+    {{- /* One drawing of a patch panel: as many numbered ports as there are links below, in the same order. */ -}}
+    {{- $n := len $ports }}{{ $w := add 96 (mul $n 62) }}
+    <svg class="panel" viewBox="0 0 {{ $w }} 74" aria-hidden="true" focusable="false">
+      <rect class="panel__plate" x="0.5" y="0.5" width="{{ sub $w 1 }}" height="73" rx="3" />
+      <rect class="panel__slot" x="12" y="28" width="16" height="18" rx="8" /><rect class="panel__slot" x="{{ sub $w 28 }}" y="28" width="16" height="18" rx="8" />
+      {{- range $i, $p := $ports }}
+      <g transform="translate({{ add 52 (mul $i 62) }} 8)">
+        <text class="panel__num" x="27" y="11" text-anchor="middle">{{ printf "%02d" (add $i 1) }}</text>
+        <rect class="panel__jack" x="6" y="18" width="42" height="36" rx="2" />
+        <path class="panel__hole" d="M11 23h32v19h-6v5h-6v3H23v-3h-6v-5h-6z" />
+        <path class="panel__pins" d="M16 23v6M19.5 23v6M23 23v6M26.500 23v6M30 23v6M33.500 23v6M37 23v6M40.500 23v6" />
+      </g>
+      {{- end }}
+    </svg>
+    <nav aria-label="Footer">
+      <ol class="foot__links">
+        {{- range $i, $p := $ports }}
+        {{- $ext := hasPrefix $p.u "http" }}
+        <li><span class="foot__no" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><a href="{{ if $ext }}{{ $p.u }}{{ else }}{{ partial "dir.html" $p.u }}{{ end }}"{{ if $ext }} rel="noopener"{{ end }}>{{ $p.n }}</a></li>
+        {{- end }}
+      </ol>
+    </nav>
+    <div class="foot__row">
+      <div class="foot__brand">
+        {{- $d := resources.Get "images/logo-darkmode.png" }}
+        <img src="{{ partial "u.html" $d.RelPermalink }}" alt="KilPen Technical Services" width="168" height="50" loading="lazy" />
+        <p>Hawaii-based, veteran-founded IT services and consulting for nonprofits and mission-driven organizations. Serving with aloha since 2016.</p>
+      </div>
+      <div class="foot__found">
+        <p class="foot__return">If found, please return to Honolulu, O&#699;ahu.</p>
+        <ul class="marks marks--foot" aria-label="KilPen elsewhere">
+          {{- range site.Data.social.main }}
+          <li><a href="{{ .link }}" rel="noopener nofollow" aria-label="KilPen on {{ .name | title }}">{{ partial "social-icon.html" .name }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+    <p class="foot__legal"><span>&copy; {{ now.Year }} KilPen Technical Services</span><span>Information Technology with Aloha</span></p>
+  </div>
+</footer>

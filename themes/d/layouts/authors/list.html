@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ partial "sheet-head.html" (dict "page" .) }}
+{{- $core := where .Pages "Params.group" "core" }}
+{{- $partners := where .Pages "Params.group" "partner" }}
+<div class="wrap sheet">
+  <section class="people">
+    <ul class="people__core">
+      {{- range $core.ByWeight }}
+      {{- $person := . }}
+      <li class="person">
+        {{ partial "disc.html" (dict "page" . "size" 220) }}
+        <div class="person__text">
+          <h2><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></h2>
+          <p class="person__role">{{ .Params.description }}</p>
+          {{- with .Params.email }}<p class="person__mail"><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+          {{- with .Params.secure_contact }}{{ partial "secure-contact-icons.html" (dict "page" $person "sc" .) }}{{ end }}
+          {{ partial "social-row.html" . }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- if $partners }}
+  <section class="people people--partners" aria-labelledby="partners-title">
+    <h2 id="partners-title">{{ site.Data.sheet.people.partners_title }}</h2>
+    <ul class="people__list">
+      {{- range $partners.ByWeight }}
+      <li>
+        <a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a>
+        <span>{{ .Params.description }}</span>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>
+{{ partial "closing.html" . }}
+{{ end }}

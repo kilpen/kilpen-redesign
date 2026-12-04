@@ -1,0 +1,2 @@
+{{- $link := .Get "link" -}}
+<a class="{{ if eq (.Get "style") "outline" }}label label--btn{{ else }}tape tape--btn{{ end }}" href="{{ if hasPrefix $link "http" }}{{ $link }}{{ else }}{{ partial "u.html" $link }}{{ end }}"{{ with .Get "rel" }} rel="{{ . }}"{{ end }}>{{ .Get "label" }}</a>

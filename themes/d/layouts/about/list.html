@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $d := site.Data.sheet }}
+<header class="head head--bare abouthead">
+  <div class="wrap abouthead__inner">
+    <div class="head__text">
+      <h1>{{ partial "sc.html" .Title }}</h1>
+      {{- with .Params.description }}<p class="head__about">{{ . | markdownify }}</p>{{ end }}
+    </div>
+    {{- with .Params.image }}
+    <figure class="photo about__photo">
+      {{ partial "skyline.html" (partial "img.html" (dict "src" . "ratio" 0.84 "anchor" "Top" "alt" $d.truck.alt "widths" (slice 480 720 1024) "sizes" "(min-width: 62rem) 58vw, 95vw" "eager" true)) }}
+      <figcaption>{{ $d.truck.caption }}</figcaption>
+    </figure>
+    {{- end }}
+  </div>
+</header>
+<div class="wrap sheet sheet--article sheet--about">
+  <article class="prose">
+    {{ .Content | replaceRE "<(/?)h3" "<${1}h2" | safeHTML }}
+  </article>
+  <aside class="legend" aria-label="More about KilPen">
+    <ul class="pointers">
+      {{- range $d.about.pointers }}
+      <li><h2><a href="{{ partial "u.html" .link }}">{{ .title }}</a></h2></li>
+      {{- end }}
+    </ul>
+  </aside>
+</div>
+{{ end }}

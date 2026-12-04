@@ -1,0 +1,14 @@
+{{- /* Sentence case for Title Case headings from front matter. Keeps the first word, proper nouns, acronyms and
+       words with inner capitals (KilPen, iOS). */ -}}
+{{- $keep := slice "KilPen" "IT" "Hawaii" "Hawaiʻi" "Aloha" "I" "Google" "Christopher" "Elmer" "Koa" "Honolulu" "Oʻahu" "Koʻolau" "Turnstile" "Cloudflare" "Workspace" "GitHub" "LinkedIn" "Monday" "Friday" -}}
+{{- $s := replace (. | string) "KilPen Technical Services" "KilPen~Technical~Services" -}}
+{{- $out := slice -}}
+{{- range $i, $w := split $s " " -}}
+  {{- $bare := strings.Trim $w "?.,:;!()" -}}
+  {{- if or (eq $i 0) (in $keep $bare) (in $w "~") (findRE `^.+[A-Z]` $bare 1) -}}
+    {{- $out = $out | append $w -}}
+  {{- else -}}
+    {{- $out = $out | append (lower $w) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (replace (delimit $out " ") "~" " ") -}}

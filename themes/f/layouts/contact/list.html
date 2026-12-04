@@ -1,0 +1,54 @@
+{{ define "main" }}
+  {{- $action := site.Params.contact_form_action }}
+  <section class="letter letter--contact wrap">
+    <div class="desk">
+      <div class="sheet desk__main">
+        {{ partial "opener.html" (dict "page" . "lead" .Params.description) }}
+        <form class="form" action="{{ $action }}" method="POST"{{ if not $action }} aria-describedby="form-note"{{ end }}>
+          {{- if not $action }}
+          <p class="form__note typed" id="form-note">Preview: the form is disabled here.</p>
+          {{- end }}
+          <fieldset{{ if not $action }} disabled{{ end }}>
+            <legend class="vh">Send us a message</legend>
+            <p class="field">
+              <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+            </p>
+            <p class="field">
+              <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="your.email@example.com" required />
+            </p>
+            <p class="field">
+              <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="7" placeholder="How can we help you?" required></textarea>
+            </p>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAAdIQa_aNTq9GHKE"></div>
+            <p><button class="btn" type="submit">Send message</button></p>
+          </fieldset>
+        </form>
+      </div>
+      <aside class="desk__side" aria-label="Other ways to reach us">
+        <div class="sheet chit">
+          <h2 class="chit__title">Prefer to talk it through?</h2>
+          <p>Book a time that works for you. No obligation, just a conversation about your technology needs.</p>
+          <p><a class="more" href="{{ partial "dir.html" "/booking" }}">Book an appointment</a></p>
+        </div>
+        <div class="sheet chit">
+          <h2 class="chit__title">Confidentiality first</h2>
+          <p>Sensitive matter? Every inquiry is handled with discretion from the very first message.</p>
+          <p><a class="more" href="{{ partial "dir.html" "/bespoke-services" }}">About bespoke services</a></p>
+        </div>
+        {{- with site.GetPage "authors/chris" }}{{ if .Params.secure_contact }}
+        <div class="chit chit--sealed">
+          <h2 class="chit__title">Encrypted channels</h2>
+          <p>PGP, SimpleX, Telegram and Session details are on Christopher's page.</p>
+          <p><a class="more" href="{{ partial "u.html" .RelPermalink }}#secure-contact">Secure contact</a></p>
+        </div>
+        {{- end }}{{ end }}
+      </aside>
+    </div>
+  </section>
+  {{- if $action }}
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  {{- end }}
+{{ end }}

@@ -1,0 +1,8 @@
+{{- /* Register line: a page's real details as one ruled strip. dict: rows (slice of dict k v [href]), label */ -}}
+{{- with .rows }}
+<dl class="reg" aria-label="{{ $.label | default "Page details" }}">
+  {{- range . }}{{ if .v }}
+  <div><dt>{{ .k }}</dt><dd>{{ with .href }}<a href="{{ . }}">{{ end }}{{ .v }}{{ if .href }}</a>{{ end }}</dd></div>
+  {{- end }}{{ end }}
+</dl>
+{{- end }}

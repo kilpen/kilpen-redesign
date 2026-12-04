@@ -1,0 +1,48 @@
+{{- /* Blog posts and security guides. */ -}}
+{{- $rows := slice (dict "k" "Ref" "v" (partial "ref.html" .)) -}}
+{{- if not .Date.IsZero }}{{ $rows = $rows | append (dict "k" "Logged" "v" (.Date.Format "2 January 2006")) }}{{ end -}}
+{{- with .Params.author }}
+  {{- $a := site.GetPage (printf "authors/%s" (cond (eq . "Christopher") "chris" (. | urlize))) -}}
+  {{- $href := "" }}{{ with $a }}{{ $href = partial "u.html" .RelPermalink }}{{ end -}}
+  {{- $rows = $rows | append (dict "k" "Written by" "v" (partial "name.html" .) "href" $href) -}}
+{{- end -}}
+{{- range first 1 (.GetTerms "categories") }}{{ $rows = $rows | append (dict "k" "Filed under" "v" .Title "href" (partial "u.html" .RelPermalink)) }}{{ end -}}
+{{- $rows = $rows | append (dict "k" "Reading time" "v" (printf "%d min" .ReadingTime)) -}}
+{{- $guide := eq .Section "client-security-guides" -}}
+<article>
+  {{ partial "opener.html" (dict "title" .Title "lead" .Params.description "rows" $rows "crumb" .Parent.Title "crumbhref" (partial "u.html" .Parent.RelPermalink)) }}
+  <div class="wrap body body--article body--side">
+    {{- with .Params.image }}
+    <figure class="lead-photo lead-photo--art">
+      {{ partial "img.html" (dict "src" . "alt" "" "widths" (slice 640 960 1280) "sizes" "(min-width: 1000px) 820px, 100vw" "eager" true) }}
+    </figure>
+    {{- end }}
+    {{- /* Contents: "# parts" where a post has them, otherwise its h2s; parts and h2s together when both exist. */ -}}
+    {{- $heads := slice -}}
+    {{- range .Fragments.Headings }}
+      {{- if and .ID (le .Level 2) }}{{ $heads = $heads | append (dict "h" . "sub" false) }}{{ end }}
+      {{- $top := .Level }}
+      {{- range .Headings }}{{ if and .ID (le .Level 2) }}{{ $heads = $heads | append (dict "h" . "sub" (and (eq $top 1) (eq .Level 2))) }}{{ end }}{{ end }}
+    {{- end }}
+    {{- if ge (len $heads) 3 }}
+    <nav class="side side--toc sheet" aria-label="On this page">
+      <p class="side__label"><span class="tape tape--sm">On this page</span></p>
+      <ol>
+        {{- range $heads }}<li{{ if .sub }} class="is-sub"{{ end }}><a href="#{{ .h.ID }}">{{ .h.Title | safeHTML }}</a></li>{{ end }}
+      </ol>
+      {{- if $guide }}<p class="side__print"><button class="label" type="button" data-print hidden>Print this checklist</button> <button class="label" type="button" data-reset hidden>Reset ticks</button></p>{{ end }}
+    </nav>
+    {{- end }}
+    <div class="prose{{ if $guide }} prose--checklist{{ end }}">
+      {{ .Content }}
+    </div>
+    {{- with (.GetTerms "tags") }}
+    <footer class="filed">
+      <h2 class="filed__title">Labels on this entry</h2>
+      <ul class="terms">
+        {{- range . }}<li><a class="label label--btn" href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      </ul>
+    </footer>
+    {{- end }}
+  </div>
+</article>

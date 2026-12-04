@@ -1,0 +1,121 @@
+{{ define "bodyclass" }}is-home{{ end }}
+{{ define "main" }}
+{{- $d := site.Data.sheet }}
+{{- with .Params.banner }}
+<section class="hero">
+  <div class="crest" aria-hidden="true">
+    <div class="relief relief--crest"></div>
+    <svg class="crest__label" viewBox="0 0 1800 340" focusable="false">
+      <path id="crest-line" d="M84 246Q270 222 470 262" fill="none"/>
+      <use class="crest__strip" href="#crest-line"/>
+      <text><textPath href="#crest-line" startOffset="14">KOʻOLAU RANGE</textPath></text>
+    </svg>
+  </div>
+  <div class="wrap hero__inner">
+    <div class="hero__title">
+      <h1>{{ partial "sc.html" .title }}</h1>
+      <p class="hero__about">{{ .content | markdownify }}</p>
+      <p class="hero__go">
+        <a class="btn" href="{{ partial "u.html" "/booking" }}">Book a consultation</a>
+        <a class="more" href="#services">See what we do</a>
+      </p>
+    </div>
+    <figure class="photo photo--framed hero__photo">
+      {{ partial "img.html" (dict "src" .image "pre" "1248x774 Bottom" "ratio" 0.62 "anchor" "Bottom" "alt" $d.home.hero_alt "widths" (slice 480 720 960 1248) "sizes" "(min-width: 62rem) 62vw, 95vw" "eager" true) }}
+      <figcaption>{{ $d.home.hero_caption }}</figcaption>
+    </figure>
+    <div class="hero__notes">
+      <p class="hero__station">{{ partial "station.html" . }}<span>{{ $d.station.place }} <span class="fig">{{ $d.station.position }}</span></span></p>
+      <ul>
+        {{- range $d.home.facts }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="wrap services__inner">
+    {{- with index .Params.features 0 }}
+    <figure class="photo services__photo">
+      {{ partial "img.html" (dict "src" .image "ratio" 0.5 "anchor" "Center" "alt" $d.home.it_ops_alt "widths" (slice 480 800 1200 1600) "sizes" "(min-width: 62rem) 76vw, 95vw") }}
+    </figure>
+    {{- end }}
+    <h2 id="services-title">{{ $d.home.services_title }}</h2>
+    <ul class="legendrows">
+      {{- range $i, $f := .Params.features }}
+      {{- $page := site.GetPage (print "/pages" $f.button.link) }}
+      {{- $name := $f.title }}{{ with $page }}{{ $name = partial "sc.html" .Title }}{{ end }}
+      <li class="lrow">
+        <span class="sample sample--{{ add $i 1 }}" aria-hidden="true"></span>
+        <div class="lrow__text">
+          <div class="lrow__name">
+            <h3>{{ $name }}</h3>
+            <p class="lrow__about">{{ $f.content | markdownify }}</p>
+            {{- if $f.button.enable }}
+            {{- $n := $name }}{{ if not (findRE `^[A-Z]{2}` $name 1) }}{{ $n = print (lower (substr $name 0 1)) (substr $name 1) }}{{ end }}
+            <a class="more" href="{{ partial "u.html" $f.button.link }}">About {{ $n }}</a>
+            {{- end }}
+          </div>
+          <ul class="marked">
+            {{- range $f.bulletpoints }}<li>{{ . | markdownify }}</li>{{ end }}
+          </ul>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{- with site.GetPage "sections/testimonial" }}{{ if .Params.enable }}
+<section class="remarks" aria-labelledby="remarks-title">
+  <div class="wrap remarks__inner">
+    <header>
+      <h2 id="remarks-title">{{ partial "sc.html" .Params.title }}</h2>
+      <p>{{ .Params.description | markdownify }}</p>
+    </header>
+    <ul class="remarks__list">
+      {{- range .Params.testimonials }}
+      <li>
+        <blockquote><p>{{ .content | markdownify }}</p></blockquote>
+        <p class="remarks__who">{{ .name }}, {{ .designation }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}{{ end }}
+
+{{- $posts := first 3 (where site.RegularPages "Section" "blog") }}
+{{- with $posts }}
+<section class="recent" aria-labelledby="recent-title">
+  <div class="wrap">
+    <header class="recent__head">
+      <h2 id="recent-title">{{ with site.GetPage "/blog" }}{{ partial "sc.html" .Title }}{{ end }}</h2>
+      <a class="more" href="{{ partial "u.html" "/blog" }}">All posts</a>
+    </header>
+    <ol class="gazetteer">
+      {{- range . }}{{ partial "entry.html" (dict "page" . "date" true) }}{{ end }}
+    </ol>
+  </div>
+</section>
+{{- end }}
+
+{{- with site.GetPage "sections/call-to-action" }}{{ if .Params.enable }}
+<section class="landing" aria-labelledby="landing-title">
+  <div class="wrap landing__inner">
+    <figure class="photo landing__photo">
+      {{ partial "skyline.html" (partial "img.html" (dict "src" .Params.image "ratio" 0.84 "anchor" "Top" "alt" $d.truck.alt "widths" (slice 480 720 1024) "sizes" "(min-width: 62rem) 68vw, 95vw")) }}
+      <figcaption>{{ $d.truck.caption }}</figcaption>
+    </figure>
+    <div class="landing__text">
+      <h2 id="landing-title">{{ partial "sc.html" .Params.title }}</h2>
+      <p>{{ .Params.description | markdownify }}</p>
+      {{- if .Params.button.enable }}
+      <p><a class="btn" href="{{ partial "u.html" .Params.button.link }}">{{ partial "sc.html" .Params.button.label }}</a></p>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}{{ end }}
+{{ end }}

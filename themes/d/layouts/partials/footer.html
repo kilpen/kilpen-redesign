@@ -1,0 +1,55 @@
+<footer class="shore">
+  <div class="shore__sea" aria-hidden="true"></div>
+  <div class="shore__lines" aria-hidden="true"></div>
+  <div class="wrap shore__inner">
+    <p class="shore__ocean" aria-hidden="true">Pacific Ocean</p>
+    <div class="shore__grid">
+      <div class="shore__id">
+        <a class="shore__logo" href="{{ partial "u.html" "/" }}">
+          {{ partial "logo.html" (dict "lazy" true) }}
+        </a>
+        <p class="shore__station">{{ partial "station.html" . }}<span>{{ site.Data.sheet.station.place }}<br><span class="fig">{{ site.Data.sheet.station.position }}</span></span></p>
+      </div>
+      <nav class="shore__nav" aria-label="Footer">
+        {{- /* Three short columns: one per menu group, then everything else. */ -}}
+        {{- range site.Menus.main }}{{ if .HasChildren }}
+        <div>
+          <p class="shore__label" id="foot-{{ .Name | urlize }}">{{ partial "sc.html" .Name }}</p>
+          <ul aria-labelledby="foot-{{ .Name | urlize }}">
+            {{- range .Children }}<li><a href="{{ partial "u.html" .URL }}">{{ partial "sc.html" .Name }}</a></li>{{ end }}
+          </ul>
+        </div>
+        {{- end }}{{ end }}
+        <div>
+          <p class="shore__label" id="foot-more">{{ site.Data.sheet.footer.more }}</p>
+          <ul aria-labelledby="foot-more">
+            {{- range site.Menus.main }}{{ if and (not .HasChildren) (ne .Name "Home") }}
+            <li><a href="{{ partial "u.html" .URL }}">{{ partial "sc.html" .Name }}</a></li>
+            {{- end }}{{ end }}
+            {{- range site.Menus.footer }}
+            <li><a href="{{ partial "u.html" .URL }}">{{ partial "sc.html" .Name }}</a></li>
+            {{- end }}
+          </ul>
+        </div>
+      </nav>
+      <div class="shore__scale">
+        <svg class="scalebar" viewBox="0 0 300 34" role="img" aria-label="Scale bar: Honolulu to California, about 2,400 miles">
+          <path d="M.5 12.5h299M.5 6v13M100.5 8v9M200.5 8v9M299.5 6v13" fill="none" stroke="currentColor"/>
+          <path d="M.5 12.5h47v4H.5zM51.5 12.5h49v4h-49zM200.5 12.5h47v4h-47zM251.5 12.5h48v4h-48z" fill="currentColor"/>
+          <g font-size="11" fill="currentColor"><text x="0" y="32">0</text><text x="100" y="32" text-anchor="middle">800</text><text x="200" y="32" text-anchor="middle">1,600</text><text x="300" y="32" text-anchor="end">2,400 mi</text></g>
+        </svg>
+        <p>{{ site.Data.sheet.footer.scale_note }}</p>
+        <svg class="north" viewBox="0 0 24 54" width="24" height="54" role="img" aria-label="North is up"><path d="M12 17v36M12 17 7 29h5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><text x="12" y="11" text-anchor="middle" font-size="12" fill="currentColor">N</text></svg>
+      </div>
+    </div>
+    <div class="shore__base">
+      <p>{{ site.Params.copyright | markdownify }}</p>
+      <p class="shore__social">
+        {{- range site.Data.social.main }}
+        <a href="{{ .link }}" rel="noopener">{{ if eq .name "github" }}GitHub{{ else if eq .name "linkedin" }}LinkedIn{{ else }}{{ .name | title }}{{ end }}</a>
+        {{- end }}
+      </p>
+      <p>{{ site.Data.sheet.footer.relief_note }}</p>
+    </div>
+  </div>
+</footer>

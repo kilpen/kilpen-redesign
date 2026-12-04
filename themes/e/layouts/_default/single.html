@@ -1,0 +1,52 @@
+{{ define "main" }}
+  {{- $ref := partial "ref.html" . -}}
+  {{- $svcimg := dict "it-ops" "/images/card-it-ops.webp" "technology-consulting" "/images/card-consulting.webp" "bespoke-services" "/images/card-bespoke.webp" -}}
+  {{- $svcalt := dict "it-ops" "A KilPen engineer at a desk with two monitors showing a helpdesk queue and a board of green status lights" "technology-consulting" "A KilPen consultant talking a plan through with a client at a bright meeting table" "bespoke-services" "A KilPen engineer working late at a desk in front of racks of network equipment" -}}
+  {{- $img := "" }}{{ $alt := "" }}{{ with .File }}{{ $img = index $svcimg .ContentBaseName }}{{ $alt = index $svcalt .ContentBaseName }}{{ end -}}
+  {{- if $img }}
+  <article class="service">
+    <div class="service__stage">
+      <figure class="service__photo">
+        {{ partial "img.html" (dict "src" $img "alt" $alt "widths" (slice 640 960 1280) "ratio" 0.5 "anchor" "Center" "sizes" "96vw" "eager" true) }}
+      </figure>
+      <h1 class="service__title"><span class="tape tape--xl">{{ .Title }}</span></h1>
+    </div>
+    <div class="wrap">
+      <nav class="svcnav" aria-label="Services">
+        <ul>
+          {{- range $i, $s := slice "it-ops" "technology-consulting" "bespoke-services" }}
+          {{- with site.GetPage (printf "pages/%s" $s) }}
+          <li><a href="{{ partial "u.html" .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}><span class="svcnav__ref">SVC-{{ printf "%02d" (add $i 1) }}</span> {{ .Title }}</a></li>
+          {{- end }}
+          {{- end }}
+        </ul>
+      </nav>
+      {{- with .Params.description }}<p class="lead service__lead">{{ . }}</p>{{ end }}
+      <div class="service__body">
+        <div class="prose prose--margin">
+          {{ .Content }}
+        </div>
+        {{- $slug := .File.ContentBaseName }}
+        {{- range site.Home.Params.features }}{{ if eq (strings.Trim .button.link "/") $slug }}
+        <aside class="sheet service__inc" aria-labelledby="inc-title">
+          <h2 class="service__inctitle" id="inc-title">What&rsquo;s included</h2>
+          <ul class="lines">
+            {{- range .bulletpoints }}<li>{{ . | markdownify }}</li>{{ end }}
+          </ul>
+          <p class="sheet__foot"><a class="more" href="{{ partial "u.html" "booking/" }}">Book a consultation</a></p>
+        </aside>
+        {{- end }}{{ end }}
+      </div>
+    </div>
+  </article>
+  {{- else }}
+  <article>
+    {{ partial "opener.html" (dict "title" .Title "lead" .Params.description) }}
+    <div class="wrap body">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+    </div>
+  </article>
+  {{- end }}
+{{ end }}

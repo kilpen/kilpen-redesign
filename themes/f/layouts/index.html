@@ -1,0 +1,114 @@
+{{ define "main" }}
+  {{- with .Params.banner }}
+  <section class="hero">
+    <div class="wrap">
+      <div class="envelope">
+        <p class="envelope__from typed">
+          <span>From</span>
+          <span>KilPen Technical Services<br />Honolulu, Hawaii</span>
+        </p>
+        <div class="envelope__to">
+          <h1>{{ .title | markdownify }}</h1>
+          <p class="standfirst">{{ .content | markdownify }}</p>
+          <p class="envelope__go"><a class="btn" href="{{ partial "dir.html" "/booking" }}">Book a consultation</a></p>
+        </div>
+        <div class="envelope__stamp">
+          {{ partial "pagemark.html" (dict "page" $ "waves" true "class" "postmark--strike") }}
+          <span class="stamp stamp--mark"><span class="stamp__paper">
+            {{- with resources.Get "images/favicon.png" }}{{ $m := .Resize "280x webp q90" }}<img src="{{ partial "u.html" $m.RelPermalink }}" width="{{ $m.Width }}" height="{{ $m.Height }}" alt="" />{{ end -}}
+          </span></span>
+        </div>
+        <p class="envelope__label" aria-hidden="true"><span>By air mail</span><span>Par avion</span></p>
+        <p class="envelope__addr typed">
+          <span>To</span>
+          <span>Nonprofits, social enterprises<br />and mission-driven organizations<br />Worldwide</span>
+        </p>
+      </div>
+    </div>
+    {{- with .image }}
+    <figure class="view">
+      {{ partial "img.html" (dict "src" . "alt" "The KilPen team working on laptops around a table on an oceanfront lanai in Hawaii" "ratio" 0.5 "anchor" "Bottom" "widths" (slice 640 960 1248) "sizes" "100vw" "eager" true) }}
+    </figure>
+    {{- end }}
+    <div class="wrap">
+      <ul class="creds">
+        <li>Veteran-founded</li>
+        <li>Family-owned since 2016</li>
+        <li>Nonprofit and mission-driven focus</li>
+        <li>Confidentiality first</li>
+      </ul>
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="services wrap" id="services" aria-labelledby="services-title">
+    <header class="services__head">
+      <h2 id="services-title">Technology services built around your mission</h2>
+      <p class="standfirst">Enterprise-quality solutions at nonprofit-friendly terms, tailored to your needs, timeline, and budget.</p>
+    </header>
+    {{- $kinds := slice "memo" "note" "sealed" }}
+    {{- $ratios := slice 0.56 1.2 0.5625 }}
+    {{- range $i, $f := .Params.features }}
+    {{- $kind := index $kinds (mod $i 3) }}
+    <article class="enclosure enclosure--{{ $kind }}{{ if ne $kind "sealed" }} sheet{{ end }}">
+      {{- if eq $kind "sealed" }}
+      <svg class="sealed__flap" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0L50 28L100 0" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" /></svg>
+      <p class="sealed__mark" aria-hidden="true">Confidential</p>
+      {{- end }}
+      {{- with .image }}
+      <div class="enclosure__pic">
+        {{ partial "print.html" (dict "src" . "alt" "" "ratio" (index $ratios (mod $i 3)) "widths" (slice 480 800 1200) "sizes" "(min-width: 62rem) 50rem, 92vw") }}
+      </div>
+      {{- end }}
+      <header class="enclosure__head">
+        <h3><span class="re typed">Re: </span>{{ .title }}</h3>
+        <p class="enclosure__line">{{ .content | markdownify }}</p>
+      </header>
+      <ul class="enclosure__list">
+        {{- range .bulletpoints }}
+        <li>{{ . | markdownify }}</li>
+        {{- end }}
+      </ul>
+      {{- if .button.enable }}
+      <p class="enclosure__more"><a class="more" href="{{ partial "dir.html" .button.link }}">{{ .button.label }}<span class="vh"> about {{ .title }}</span></a></p>
+      {{- end }}
+    </article>
+    {{- end }}
+  </section>
+
+  {{- with site.GetPage "sections/testimonial" }}{{ if .Params.enable }}
+  <section class="received wrap" aria-labelledby="received-title">
+    <header class="received__head">
+      <h2 id="received-title">{{ .Params.title }}</h2>
+      <p>{{ .Params.description | markdownify }}</p>
+    </header>
+    <div class="received__pile">
+      {{- range $i, $t := .Params.testimonials }}
+      <figure class="sheet incoming incoming--{{ add $i 1 }}">
+        <span class="incoming__mark">{{ partial "postmark.html" (dict "l1" "RECEIVED") }}</span>
+        <blockquote>{{ .content | markdownify }}</blockquote>
+        <figcaption class="typed"><span>From</span><span>{{ .name }}<br />{{ .designation }}</span></figcaption>
+      </figure>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}{{ end }}
+
+  {{- $posts := first 4 (where site.RegularPages "Section" "blog") }}
+  {{- with $posts }}
+  <section class="recent wrap" aria-labelledby="recent-title">
+    <header class="recent__head">
+      <h2 id="recent-title">{{ with site.GetPage "/blog" }}{{ .Title }}{{ end }}</h2>
+      <p>Technical guides and notes from our own work, written up so you can use them.</p>
+      <p><a class="more" href="{{ partial "dir.html" "/blog" }}">All posts</a></p>
+    </header>
+    <ol class="mailbag mailbag--tight">
+      {{- range . }}
+      {{ partial "entry.html" (dict "page" . "pics" false "level" 3) }}
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{ partial "reply.html" . }}
+{{ end }}

@@ -1,0 +1,11 @@
+{{- $src := .Destination -}}
+{{- $res := false -}}
+{{- if hasPrefix $src "/" }}{{ $res = resources.Get (strings.TrimPrefix "/" $src) }}{{ end -}}
+{{- if and $res (in (slice "image/png" "image/jpeg" "image/webp") $res.MediaType.Type) (gt $res.Width 900) -}}
+  {{- $s := $res.Resize "640x webp q80" -}}{{- $m := $res.Resize "900x webp q80" -}}
+  {{- $set := printf "%s 640w, %s 900w" (partial "u.html" $s.RelPermalink) (partial "u.html" $m.RelPermalink) -}}
+  {{- if ge $res.Width 1400 }}{{ $b := $res.Resize "1400x webp q80" }}{{ $set = printf "%s, %s 1400w" $set (partial "u.html" $b.RelPermalink) }}{{ end -}}
+  <a class="zoom" href="{{ partial "u.html" $res.RelPermalink }}"><img src="{{ partial "u.html" $m.RelPermalink }}" srcset="{{ $set }}" sizes="(min-width: 60rem) 46rem, 92vw" width="{{ $m.Width }}" height="{{ $m.Height }}" alt="{{ .PlainText }}" loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }} /></a>
+{{- else -}}
+  <img src="{{ if hasPrefix $src "/" }}{{ partial "u.html" $src }}{{ else }}{{ $src | safeURL }}{{ end }}" alt="{{ .PlainText }}"{{ with $res }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }} />
+{{- end -}}

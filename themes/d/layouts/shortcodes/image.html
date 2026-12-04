@@ -1,0 +1,4 @@
+<figure class="photo photo--inline">
+  {{ partial "img.html" (dict "src" (.Get "src") "alt" (.Get "alt" | default "") "widths" (slice 480 800 1200) "sizes" "(min-width: 62rem) 46rem, 92vw") }}
+  {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

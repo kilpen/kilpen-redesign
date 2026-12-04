@@ -1,0 +1,3 @@
+<figure class="photo head__photo">
+  {{ partial "img.html" (dict "src" .src "ratio" 0.6 "alt" .alt "widths" (slice 480 800 1200 1500) "sizes" "(min-width: 62rem) 56vw, 95vw" "eager" true) }}
+</figure>

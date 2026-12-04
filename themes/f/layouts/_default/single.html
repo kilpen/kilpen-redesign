@@ -1,0 +1,51 @@
+{{ define "main" }}
+  {{- $slug := "" }}{{ with .File }}{{ $slug = .ContentBaseName }}{{ end }}
+  {{- $pics := dict "it-ops" "images/card-it-ops.webp" "technology-consulting" "images/card-consulting.webp" "bespoke-services" "images/card-bespoke.webp" }}
+  {{- $alts := dict "it-ops" "A KilPen consultant at a desk with monitoring dashboards on two screens" "technology-consulting" "A KilPen consultant talking a plan through with a client at a table" "bespoke-services" "A KilPen engineer working at a console in a server room" }}
+  {{- $pic := index $pics $slug }}
+  <article class="letter wrap{{ if $pic }} letter--plate{{ end }}">
+    {{- if $pic }}
+    <figure class="plate">{{ partial "img.html" (dict "src" $pic "alt" (index $alts $slug) "ratio" 0.44 "anchor" "Center" "widths" (slice 640 1000 1600) "sizes" "(min-width: 80rem) 78rem, 94vw" "eager" true) }}</figure>
+    {{- end }}
+    <div class="desk">
+      <div class="sheet desk__main">
+        {{- if $pic }}
+        <p class="letterhead typed"><span>KilPen Technical Services</span><span>Honolulu, Hawaii</span></p>
+        {{- end }}
+        {{ partial "opener.html" (dict "page" . "lead" (cond (ne $pic nil) .Params.description nil) "re" (ne $pic nil)) }}
+        <div class="prose">
+          {{ .Content }}
+          {{- if $pic }}{{ partial "signoff.html" . }}{{ end }}
+        </div>
+      </div>
+      {{- if $pic }}
+      <aside class="desk__side" aria-label="On this page and other services">
+        {{- with .Fragments.Headings }}{{ range . }}{{ with .Headings }}
+        <nav class="sheet chit" aria-label="In this letter">
+          <h2 class="chit__title">In this letter</h2>
+          <ol class="plain plain--list">
+            {{- range . }}{{ if .Title }}
+            <li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>
+            {{- end }}{{ end }}
+          </ol>
+        </nav>
+        {{- end }}{{ end }}{{ end }}
+        <div class="sheet chit">
+          <h2 class="chit__title">Other services</h2>
+          <ul class="plain">
+            {{- range $k, $v := $pics }}{{ if ne $k $slug }}{{ with site.GetPage (printf "pages/%s" $k) }}
+            <li><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a></li>
+            {{- end }}{{ end }}{{ end }}
+          </ul>
+        </div>
+        <div class="sheet chit">
+          <h2 class="chit__title">Prefer to talk it through?</h2>
+          <p>Book a time that works for you.</p>
+          <p><a class="btn btn--line" href="{{ partial "dir.html" "/booking" }}">Book an appointment</a></p>
+        </div>
+      </aside>
+      {{- end }}
+    </div>
+  </article>
+  {{- if not (in (slice "booking" "contact-success" "contact-fail") $slug) }}{{ partial "reply.html" . }}{{ end }}
+{{ end }}

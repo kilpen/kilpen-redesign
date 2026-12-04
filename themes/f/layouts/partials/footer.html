@@ -1,0 +1,40 @@
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__from">
+      <p class="foot__label">Return address</p>
+      <p class="foot__addr">KilPen Technical Services<br />Honolulu, Hawaii</p>
+      <p class="foot__note">Hawaii-based, veteran-founded IT services and consulting for nonprofits and mission-driven organizations. Serving with aloha since 2016.</p>
+    </div>
+    <nav class="foot__nav" aria-label="Services and pages">
+      <h2 class="foot__label">Explore</h2>
+      <ul>
+        <li><a href="{{ partial "dir.html" "/it-ops" }}">IT Operations</a></li>
+        <li><a href="{{ partial "dir.html" "/technology-consulting" }}">Technology Consulting</a></li>
+        <li><a href="{{ partial "dir.html" "/bespoke-services" }}">Bespoke Services</a></li>
+        <li><a href="{{ partial "dir.html" "/about" }}">About</a></li>
+        <li><a href="{{ partial "dir.html" "/blog" }}">Blog</a></li>
+        <li><a href="{{ partial "dir.html" "/client-security-guides" }}">Security Guides</a></li>
+      </ul>
+    </nav>
+    <nav class="foot__nav" aria-label="Contact and accounts">
+      <h2 class="foot__label">Write to us</h2>
+      <ul>
+        <li><a href="{{ partial "dir.html" "/contact" }}">Contact us</a></li>
+        <li><a href="{{ partial "dir.html" "/booking" }}">Book an appointment</a></li>
+        {{- range site.Menus.footer }}
+          <li><a href="{{ partial "dir.html" .URL }}"{{ if hasPrefix .URL "http" }} rel="noopener"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+      <ul class="foot__social">
+        {{- range site.Data.social.main }}
+          <li><a href="{{ .link }}" rel="noopener nofollow" aria-label="KilPen on {{ .name | title }}">{{ partial "social-icon.html" .name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap foot__end">
+    <span>&copy; {{ now.Year }} KilPen Technical Services</span>
+    <span>Information Technology with Aloha</span>
+  </div>
+  <div class="airmail" aria-hidden="true"></div>
+</footer>

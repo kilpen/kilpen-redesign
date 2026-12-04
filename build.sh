@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Build all three design directions into public/{a,b,c} plus a chooser page at public/index.html.
+# Build all design directions into public/{a..f} plus a chooser page at public/index.html.
 # Usage: ./build.sh            (all)      ./build.sh b     (one)
 set -euo pipefail
 cd "$(dirname "$0")"
-dirs=("${@:-a b c}"); [ $# -eq 0 ] && dirs=(a b c)
+dirs=("$@"); [ $# -eq 0 ] && dirs=(a b c d e f)
 mkdir -p public
 for t in "${dirs[@]}"; do
   [ -f "themes/$t/layouts/index.html" ] || { echo "skip $t (no theme yet)"; continue; }

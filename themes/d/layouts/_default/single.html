@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ partial "sheet-head.html" (dict "page" . "crumb" true) }}
+<div class="wrap sheet sheet--article">
+  <article class="prose">
+    {{ .Content }}
+  </article>
+</div>
+{{ end }}

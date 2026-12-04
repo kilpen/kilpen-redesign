@@ -1,0 +1,16 @@
+{{- /* One line of an article inventory sheet. dict: page, thumb (bool) */ -}}
+{{- $p := .page -}}
+<li class="row">
+  <span class="row__ref">{{ partial "ref.html" $p }}</span>
+  {{- if .thumb }}
+  <span class="row__thumb">{{ with $p.Params.image }}{{ partial "img.html" (dict "src" . "alt" "" "widths" (slice 240 480) "ratio" 0.625 "sizes" "(min-width: 760px) 150px, 96px") }}{{ end }}</span>
+  {{- end }}
+  <div class="row__main">
+    <h3 class="row__title"><a href="{{ partial "u.html" $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    {{- with $p.Params.description }}<p class="row__desc">{{ . }}</p>{{ end }}
+  </div>
+  <p class="row__meta">
+    {{- if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2 Jan 2006" }}</time>{{ end }}
+    {{- with $p.Params.categories }}<span>{{ delimit . ", " }}</span>{{ end }}
+  </p>
+</li>

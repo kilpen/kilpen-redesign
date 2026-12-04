@@ -1,0 +1,7 @@
+{{- /* Plain page opener: title, standfirst and the register line. dict: title, lead, rows, crumb, crumbhref */ -}}
+<div class="wrap opener">
+  {{- with .crumb }}<p class="opener__crumb">{{ if $.crumbhref }}<a href="{{ $.crumbhref }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</p>{{ end }}
+  <h1 class="h1">{{ .title }}</h1>
+  {{- with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+  {{ partial "reg.html" (dict "rows" .rows) }}
+</div>

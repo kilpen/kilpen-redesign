@@ -1,0 +1,22 @@
+{{ define "main" }}
+  <div class="wrap about">
+    <div class="about__text">
+      <h1 class="h1">{{ .Title }}</h1>
+      {{- with .Params.description }}<p class="lead">{{ . }}</p>{{ end }}
+      {{ partial "reg.html" (dict "rows" (slice (dict "k" "Location" "v" "Honolulu, Oʻahu") (dict "k" "In service since" "v" "2016") (dict "k" "Ownership" "v" "Family-owned, veteran-founded"))) }}
+      <div class="prose">
+        {{ .Content }}
+        <p class="actions">
+          <a class="tape tape--btn" href="{{ partial "u.html" "contact/" }}">Contact us</a>
+          <a class="more" href="{{ partial "u.html" "authors/" }}">Meet the team</a>
+        </p>
+      </div>
+    </div>
+    {{- with .Params.image }}
+    <figure class="about__photo">
+      {{ partial "img.html" (dict "src" . "alt" "Christopher F. and Elmer with Koa the Rottweiler beside the KilPen Cybertruck, the Koʻolau mountains behind them" "widths" (slice 480 800) "ratio" 1.2 "anchor" "Center" "sizes" "(min-width: 1000px) 44vw, 100vw" "eager" true) }}
+      <figcaption>Christopher F., Elmer and Koa on the windward side of O&#699;ahu.</figcaption>
+    </figure>
+    {{- end }}
+  </div>
+{{ end }}

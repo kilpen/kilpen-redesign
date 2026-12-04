@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <section class="letter letter--list wrap">
+    {{ partial "opener.html" (dict "page" .) }}
+    <div class="sheet">
+      <ul class="terms">
+        {{- range .Pages.ByTitle }}
+        <li><a href="{{ partial "u.html" .RelPermalink }}">{{ .Data.Term | default .Title }}</a> <span class="typed">{{ len .Pages }}</span></li>
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+{{ end }}

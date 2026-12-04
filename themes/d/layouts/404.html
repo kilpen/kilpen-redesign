@@ -1,0 +1,25 @@
+{{ define "bodyclass" }}is-404{{ end }}
+{{ define "main" }}
+{{- $d := site.Data.sheet.notfound }}
+<section class="unsurveyed">
+  <div class="relief relief--edge" aria-hidden="true"></div>
+  <div class="wrap unsurveyed__inner">
+    <div class="unsurveyed__text">
+      <h1>{{ $d.title }}</h1>
+      <p class="head__about">{{ $d.text }}</p>
+    </div>
+    <p class="unsurveyed__limit" aria-hidden="true">{{ $d.limit }}</p>
+    <nav class="unsurveyed__back" aria-label="Pages on the sheet">
+      <ul class="index">
+        {{- range site.Menus.main }}
+          {{- if .HasChildren }}
+            {{- range .Children }}<li><a href="{{ partial "u.html" .URL }}">{{ partial "sc.html" .Name }}</a></li>{{ end }}
+          {{- else }}
+            <li><a href="{{ partial "u.html" .URL }}">{{ partial "sc.html" .Name }}</a></li>
+          {{- end }}
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</section>
+{{ end }}

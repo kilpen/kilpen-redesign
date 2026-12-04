@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <section class="letter letter--lost wrap">
+    <div class="sheet">
+      <div class="lost">
+        <p class="lost__stamp" aria-hidden="true"><span>Return to sender</span><span>Address unknown</span></p>
+        <h1>This page drifted out to sea</h1>
+        <p class="standfirst">The page you're looking for doesn't exist or has moved.</p>
+        <p class="typed lost__code">Error 404</p>
+        <p><a class="btn" href="{{ partial "u.html" "/" }}">Back to home</a> <a class="more" href="{{ partial "dir.html" "/contact" }}">Contact us</a></p>
+      </div>
+    </div>
+  </section>
+{{ end }}

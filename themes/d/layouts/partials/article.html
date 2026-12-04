@@ -1,0 +1,27 @@
+{{- /* Long-form page: title strip with article data, prose, and the legend column (contents, optional plate). dict: page, plate (bool). */ -}}
+{{- $p := .page -}}
+{{- $meta := partial "article-meta.html" $p -}}
+{{ partial "sheet-head.html" (dict "page" $p "title" $p.Title "crumb" true "class" "head--article" "meta" $meta "band" "none") }}
+<div class="wrap sheet sheet--article">
+  <article class="prose">
+    {{ $p.Content }}
+    {{- with ($p.GetTerms "tags") }}
+    <ul class="tags" aria-label="Tags">
+      {{- range . }}<li><a href="{{ partial "u.html" .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+    </ul>
+    {{- end }}
+  </article>
+  <aside class="legend" aria-label="About this article">
+    {{- with $p.Params.image }}{{ if $.plate }}
+    <figure class="photo photo--small">
+      {{ partial "img.html" (dict "src" . "alt" "" "widths" (slice 400 800) "sizes" "(min-width: 62rem) 360px, 92vw") }}
+    </figure>
+    {{- end }}{{ end }}
+    {{- if and (gt $p.WordCount 350) (findRE `<h2` $p.Content 1) }}
+    <details class="contents" open>
+      <summary>On this page</summary>
+      {{ $p.TableOfContents }}
+    </details>
+    {{- end }}
+  </aside>
+</div>

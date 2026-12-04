@@ -1,0 +1,6 @@
+<p class="entry__meta typed">
+  {{- if not .Date.IsZero }}<span>Sent <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></span>{{ end }}
+  {{- range first 1 (.GetTerms "categories") }}<span>{{ .Title }}</span>{{ end }}
+  {{- with .Params.author }}<span class="entry__from">From {{ . }}</span>{{ end }}
+  <span>{{ .ReadingTime }} min read</span>
+</p>

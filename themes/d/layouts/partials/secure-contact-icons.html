@@ -1,0 +1,9 @@
+{{- /* Mark row for an author's secure_contact block. Context: dict "page" . "sc" .Params.secure_contact */ -}}
+{{- $sc := .sc -}}{{- $page := .page -}}
+<ul class="marks marks--secure" aria-label="Secure contact for {{ $page.Title }}">
+  {{- with $sc.simplex }}<li><a href="{{ .link }}" target="_blank" rel="noopener nofollow">{{ partial "social-icon.html" "simplex" }}<span>SimpleX</span></a></li>{{ end }}
+  {{- with $sc.telegram }}<li><a href="{{ .link }}" target="_blank" rel="noopener nofollow">{{ partial "social-icon.html" "telegram" }}<span>Telegram</span></a></li>{{ end }}
+  {{- with $sc.session }}<li><a href="{{ partial "u.html" $page.RelPermalink }}#session">{{ partial "social-icon.html" "session" }}<span>Session</span></a></li>{{ end }}
+  {{- with $sc.pgp }}<li><a href="{{ partial "u.html" .key }}" download>{{ partial "social-icon.html" "pgp" }}<span>PGP key</span></a></li>{{ end }}
+  {{- with $sc.flowcrypt }}<li><a href="{{ . }}" target="_blank" rel="noopener">{{ partial "social-icon.html" "flowcrypt" }}<span>Send files</span></a></li>{{ end }}
+</ul>

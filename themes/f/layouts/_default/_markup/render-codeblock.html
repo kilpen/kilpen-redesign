@@ -1,0 +1,8 @@
+{{- /* Class-based Chroma, so code is coloured by the theme's own tokens in both modes (hugo.toml asks for inline Monokai, whose comment colour fails contrast). */ -}}
+{{- $lang := .Type -}}
+{{- if $lang }}
+  {{- $opts := merge .Options (dict "noClasses" false) -}}
+  {{ transform.Highlight .Inner $lang $opts }}
+{{- else }}
+<pre tabindex="0"><code>{{ .Inner }}</code></pre>
+{{- end }}

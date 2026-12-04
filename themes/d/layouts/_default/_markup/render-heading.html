@@ -1,0 +1,8 @@
+{{- /* Headings the firm's own pages write in Title Case are set in sentence case, like every other heading on the
+       sheet. Articles (blog, guides) keep their headings as written: they are full of product names that a rule
+       cannot tell from ordinary words. */ -}}
+{{- $t := .Text -}}
+{{- if and (not (in (slice "blog" "client-security-guides") .Page.Section)) (eq (string .Text) .PlainText) -}}
+  {{- $t = partial "sc.html" .PlainText -}}
+{{- end -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ $t | safeHTML }}</h{{ .Level }}>

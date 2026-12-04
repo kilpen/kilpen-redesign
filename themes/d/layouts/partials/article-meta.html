@@ -1,0 +1,6 @@
+<dl class="data">
+  {{- with .Params.author }}<div><dt>By</dt><dd>{{ $a := index (where (where site.RegularPages "Section" "authors") "Title" .) 0 }}{{ with $a }}<a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ . }}{{ end }}</dd></div>{{ end }}
+  {{- if and .Date (not .Date.IsZero) }}<div><dt>Date</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></dd></div>{{ end }}
+  <div><dt>Reading</dt><dd>{{ .ReadingTime }} min</dd></div>
+  {{- with (.GetTerms "categories") }}<div><dt>Filed</dt><dd>{{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ partial "u.html" .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</dd></div>{{ end }}
+</dl>

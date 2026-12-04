@@ -1,0 +1,6 @@
+{{- $dir := strings.Trim (.Get "dir") "/" -}}
+<div class="gallery">
+  {{- range resources.Match (printf "%s/*" $dir) }}
+  <figure class="photo">{{ partial "img.html" (dict "src" .Name "ratio" 1.0 "anchor" "Smart" "widths" (slice 240 480) "sizes" "(min-width: 62rem) 230px, 45vw" "alt" "") }}</figure>
+  {{- end }}
+</div>

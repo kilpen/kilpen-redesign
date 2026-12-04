@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ partial "sheet-head.html" (dict "page" .) }}
+<div class="wrap sheet sheet--contact">
+  {{- $action := site.Params.contact_form_action }}
+  <form class="form" action="{{ $action }}" method="POST"{{ if not $action }} aria-describedby="form-off"{{ end }}>
+    {{- if not $action }}<p class="form__off" id="form-off">Preview: the form is disabled here.</p>{{ end }}
+    <fieldset{{ if not $action }} disabled{{ end }}>
+      <legend class="vh">Send a message</legend>
+      <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+
+      <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="your.email@example.com" required>
+
+      <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+      <textarea id="message" name="message" rows="7" placeholder="How can we help you?" required></textarea>
+
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAAdIQa_aNTq9GHKE"></div>
+
+      <button class="btn" type="submit">Send message</button>
+    </fieldset>
+  </form>
+
+  <aside class="legend" aria-label="Where and when to reach us">
+    {{- $d := site.Data.sheet }}
+    <dl class="data data--station">
+      <div><dt>{{ partial "station.html" . }}<span class="vh">Station</span></dt><dd>{{ $d.station.place }}</dd></div>
+      <div><dt>Position</dt><dd class="fig">{{ $d.station.position }}</dd></div>
+      <div><dt>Time zone</dt><dd>{{ $d.station.timezone }}</dd></div>
+      <div hidden data-honolulu-row><dt>Time now</dt><dd><span data-honolulu-time></span> in Honolulu</dd></div>
+    </dl>
+    <ul class="pointers">
+      {{- range $d.contact.pointers }}
+      <li><h2><a href="{{ partial "u.html" .link }}">{{ .title }}</a></h2></li>
+      {{- end }}
+    </ul>
+  </aside>
+</div>
+{{- if $action }}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{{- end }}
+{{ end }}

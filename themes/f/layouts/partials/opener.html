@@ -1,0 +1,15 @@
+{{- /* Top of a letter: where it sits, its title, its standfirst, and the Honolulu postmark. dict: page, title, lead, re (bool) */ -}}
+{{- $p := .page -}}
+<header class="opener">
+  <div class="opener__text">
+    <nav class="crumb typed" aria-label="Breadcrumb">
+      <a href="{{ partial "u.html" "/" }}">Home</a>
+      {{- with $p.Parent }}{{ if and (not .IsHome) (ne .Section "pages") }}<span aria-hidden="true">/</span><a href="{{ partial "u.html" .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+    </nav>
+    <h1>{{ if .re }}<span class="re typed">Re: </span>{{ end }}{{ .title | default $p.Title }}</h1>
+    {{- with .lead }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}
+  </div>
+  {{- if and $p.IsPage (not $p.Date.IsZero) (in (slice "blog" "client-security-guides") $p.Section) }}
+  <div class="opener__mark">{{ partial "pagemark.html" (dict "page" $p "waves" true) }}</div>
+  {{- end }}
+</header>

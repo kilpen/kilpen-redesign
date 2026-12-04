@@ -1,0 +1,6 @@
+{{- /* Koa, cropped out of the truck photograph (Hugo can only crop from an anchor, so it is done in two cuts). */ -}}
+{{- with resources.Get "images/ct-mountain-us.png" -}}
+  {{- $a := .Crop "282x386 BottomRight png" -}}
+  {{- $k := $a.Crop "152x190 TopLeft webp q88" -}}
+  <img src="{{ partial "u.html" $k.RelPermalink }}" width="{{ $k.Width }}" height="{{ $k.Height }}" alt="Koa, the office Rottweiler" loading="lazy" decoding="async" />
+{{- end -}}

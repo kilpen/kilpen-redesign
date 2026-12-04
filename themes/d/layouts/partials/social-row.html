@@ -1,0 +1,7 @@
+{{- with .Params.social }}
+<ul class="marks">
+  {{- range . }}
+  <li><a href="{{ .link }}" target="_blank" rel="noopener nofollow">{{ partial "social-icon.html" .name }}<span>{{ if eq (lower .name) "linkedin" }}LinkedIn{{ else if eq (lower .name) "github" }}GitHub{{ else }}{{ .name | title }}{{ end }}</span></a></li>
+  {{- end }}
+</ul>
+{{- end }}

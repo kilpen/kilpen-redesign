@@ -1,0 +1,25 @@
+{{ define "main" }}
+  {{- $core := where .Pages "Params.group" "core" }}
+  {{- $partners := where .Pages "Params.group" "partner" }}
+  {{ partial "opener.html" (dict "title" .Title "rows" (slice (dict "k" "Core team" "v" (len $core)) (dict "k" "Partners" "v" (len $partners)) (dict "k" "Office dog" "v" "Koa"))) }}
+  <div class="wrap people">
+    <section aria-labelledby="core-title">
+      <h2 class="tape" id="core-title">Core team</h2>
+      <ul class="persons persons--core">
+        {{- range $core.ByWeight }}{{ partial "person.html" (dict "page" . "big" true) }}{{ end }}
+      </ul>
+    </section>
+    {{- if $partners }}
+    <section aria-labelledby="partners-title">
+      <h2 class="tape" id="partners-title">Partners</h2>
+      <p class="people__note">Trusted collaborators.</p>
+      <div class="sheet">
+        <p class="sheet__cols sheet__cols--people" aria-hidden="true"><span>Ref</span><span>Name</span><span>Role</span></p>
+        <ul class="persons">
+          {{- range $partners.ByWeight }}{{ partial "person.html" (dict "page" . "big" false) }}{{ end }}
+        </ul>
+      </div>
+    </section>
+    {{- end }}
+  </div>
+{{ end }}
