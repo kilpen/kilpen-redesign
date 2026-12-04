@@ -1,5 +1,11 @@
 <footer class="tb">
   <div class="wrap">
+  <div class="dwg">
+    <ol class="dwg__zones dwg__zones--top" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol>
+    <ol class="dwg__zones dwg__zones--left" aria-hidden="true"><li>A</li><li>B</li><li>C</li></ol>
+    <ol class="dwg__zones dwg__zones--right" aria-hidden="true"><li>A</li><li>B</li><li>C</li></ol>
+    <ol class="dwg__zones dwg__zones--bottom" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol>
+    <div class="dwg__body">
     <div class="tb__grid">
       <div class="tb__cell tb__brand">
         <img src="{{ partial "rel.html" (site.Params.logo_darkmode) }}" alt="KilPen Technical Services" width="300" height="89" loading="lazy">
@@ -31,12 +37,16 @@
         </ul>
       </nav>
     </div>
-    <dl class="tb__strip">
-      <div><dt>sheet</dt><dd>{{ if .IsHome }}Home{{ else }}{{ partial "name.html" .Title }}{{ end }}</dd></div>
-      <div><dt>drawn in</dt><dd>Honolulu, O’ahu</dd></div>
-      <div><dt>rev</dt><dd><time datetime="{{ now.Format "2006-01-02" }}">{{ now.Format "2006-01-02" }}</time></dd></div>
-      <div><dt>title</dt><dd>Information Technology with Aloha</dd></div>
-      <div><dt>&copy;</dt><dd>{{ now.Year }} KilPen Technical Services</dd></div>
+    <dl class="tb__strip" aria-label="Title block">
+      <div class="tb__f tb__f--title"><dt>Title</dt><dd>Information Technology with Aloha</dd></div>
+      <div class="tb__f tb__f--dwg"><dt>Dwg no.</dt><dd>KP-{{ printf "%04d" (mod (crypto.FNV32a .RelPermalink) 10000) }}</dd></div>
+      <div class="tb__f tb__f--rev"><dt>Rev</dt><dd><time datetime="{{ now.Format "2006-01-02" }}">{{ now.Format "2006-01-02" }}</time></dd></div>
+      <div class="tb__f"><dt>Sheet</dt><dd>{{ if .IsHome }}Home{{ else }}{{ partial "name.html" .Title }}{{ end }}</dd></div>
+      <div class="tb__f"><dt>Drawn at</dt><dd>Honolulu, O’ahu</dd></div>
+      <div class="tb__f"><dt>Scale</dt><dd>NTS</dd></div>
+      <div class="tb__f"><dt>&copy;</dt><dd>{{ now.Year }} KilPen Technical Services</dd></div>
     </dl>
+    </div>
+  </div>
   </div>
 </footer>

@@ -68,7 +68,7 @@ Never as bullets, never as decoration.
 - **Ground**: the rail ends in a ground symbol before the footer.
 - **Figures**: `fig` partial: crop marks, mono caption, Hugo-resized webp `srcset`.
 - **Callouts**: `data/callouts.yaml` maps an image to lettered pins (label + note), alt text and caption; `partials/spread.html` draws the wide figure with the key set as a drawing legend (fig. no. / key header, ruled rows). Used on home and about.
-- **Title block**: the footer, a ruled table with the sheet name and revision date (the build date).
+- **Title block** (reworked 2026-12-04 so it reads as intended, not as stray table lines): the footer is a drawing sheet: a heavy outer border with zone margins (1–6 across, A–C down, with ticks), a ruled inner frame, and a two-row title block at the foot (TITLE, DWG NO. = KP-#### hashed from the page URL, REV = build date; SHEET = page name, DRAWN AT, SCALE NTS, ©) with uppercase mono field labels. Classes are `.dwg*` (`.sheet` is the inner-page head).
 - **Addresses as reference numbers**: each service row is labelled with its real URL path.
 - **Open circuit**: the 404 page shows the trace with an open switch.
 
